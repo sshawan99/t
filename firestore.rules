@@ -1,0 +1,190 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Helper Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'smmacraft@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Entity Validators
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidModerator(data) {
+      return data.keys().hasAll(['name', 'phone', 'permissionsGranted', 'permissionsNote', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'phone', 'permissionsGranted', 'permissionsNote', 'updatedBy', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.phone is string && data.phone.size() == 10 && data.phone.matches('^05\\d{8}$') &&
+        data.permissionsGranted is bool &&
+        data.permissionsNote is string && data.permissionsNote.size() >= 1 && data.permissionsNote.size() <= 120 &&
+        data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll(['ownerUid', 'providerName', 'category', 'title', 'description', 'price', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'providerName', 'category', 'title', 'description', 'price', 'status', 'createdAt', 'updatedAt']) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.providerName is string && data.providerName.size() >= 1 && data.providerName.size() <= 80 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 800 &&
+        data.price is number && data.price > 0 && data.price <= 10000000 &&
+        data.status in ['pending', 'ok', 'no'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDeal(data) {
+      return data.keys().hasAll(['orderNo', 'ownerUid', 'title', 'description', 'amount', 'days', 'status', 'approved', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['orderNo', 'ownerUid', 'title', 'description', 'amount', 'days', 'status', 'approved', 'createdAt', 'updatedAt']) &&
+        data.orderNo is string && data.orderNo.size() >= 1 && data.orderNo.size() <= 16 &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 1200 &&
+        data.amount is number && data.amount > 0 && data.amount <= 10000000 &&
+        data.days is number && data.days >= 1 && data.days <= 90 &&
+        data.status in ['new', 'funded', 'delivered', 'released', 'disputed', 'cancelled'] &&
+        data.approved is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRating(data) {
+      return data.keys().hasAll(['ownerUid', 'orderNo', 'targetName', 'score', 'comment', 'createdAt']) &&
+        data.keys().hasOnly(['ownerUid', 'orderNo', 'targetName', 'score', 'comment', 'createdAt']) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.orderNo is string && data.orderNo.size() >= 1 && data.orderNo.size() <= 16 &&
+        data.targetName is string && data.targetName.size() >= 1 && data.targetName.size() <= 80 &&
+        data.score is number && data.score >= 1 && data.score <= 5 &&
+        data.comment is string && data.comment.size() <= 400 &&
+        data.createdAt is timestamp;
+    }
+
+    // Bootstrapped connection check document (no PII)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin registry (restricted strictly to verified admins; prevents self-escalation)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isAdmin() || (isVerifiedUser() && request.auth.uid == adminUid));
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) && isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(adminUid) && isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+      allow delete: if isValidId(adminUid) && isAdmin() && adminUid != request.auth.uid;
+    }
+
+    // Moderators branch (admin-only writes; permissions deferred to Admin)
+    match /moderators/{modId} {
+      allow get: if isValidId(modId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(modId) && isAdmin() &&
+        isValidModerator(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(modId) && isAdmin() &&
+        isValidModerator(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'permissionsGranted', 'permissionsNote', 'updatedBy', 'updatedAt']);
+      allow delete: if isValidId(modId) && isAdmin();
+    }
+
+    // Service Listings (Requester/Provider branch: publish-only; NO edit/delete rights for non-admins)
+    match /listings/{listingId} {
+      allow get: if isValidId(listingId) && (existing().status == 'ok' || isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if existing().status == 'ok' || isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(listingId) && isVerifiedUser() &&
+        isValidListing(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(listingId) && isAdmin() &&
+        isValidListing(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(listingId) && isAdmin();
+    }
+
+    // Escrow Deals (Requester/Provider branch: create-only deal requests; NO edit rights for non-admins)
+    match /deals/{dealId} {
+      allow get: if isValidId(dealId) && (isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(dealId) && isVerifiedUser() &&
+        isValidDeal(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().approved == false &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(dealId) && isAdmin() &&
+        isValidDeal(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().orderNo == existing().orderNo &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'approved', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Ratings (Requester/Provider branch: create-only ratings; immutable once submitted)
+    match /ratings/{ratingId} {
+      allow get: if isValidId(ratingId) && (isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(ratingId) && isVerifiedUser() &&
+        isValidRating(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(ratingId) && isAdmin();
+    }
+  }
+}

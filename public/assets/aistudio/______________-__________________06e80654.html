@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إنجاز للتعميد - وساطة مالية آمنة</title>
+<meta name="claude:search" content="إنجاز للتعميد: تطبيق وساطة مالية (تعميد/إسكرو) يبدأ بصفحة إعلانات مقدمي الخدمات مع تصنيفات وزر طلب الخدمة. شريط سفلي للتنقل وصفحة مستخدم فيها فتح تعميد جديد ومراجعة التعميدات والدعم وتسجيل الخروج، مع دخول برقم الجوال وشاشة إدارة للنزاعات. فيه بحث في الإعلانات، وشحن المحفظة وسحب الرصيد بالآيبان، وتقييم مقدم الخدمة بالنجوم بعد تحرير المبلغ، مع تبديل فوري للغة بين العربية والإنجليزية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12304a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجاز">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#12304a;--mute:#5d7184;--line:#d9e3ea;--brand:#0b8f72;--brand-ink:#fff;--warn:#b7791f;--bad:#c0392b;--hold:#e8f4fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a26;--card:#15283a;--ink:#e8f0f6;--mute:#9fb3c4;--line:#254058;--brand:#2cc29f;--brand-ink:#04251d;--warn:#e5a93c;--bad:#ef7a6c;--hold:#173449;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a26;--card:#15283a;--ink:#e8f0f6;--mute:#9fb3c4;--line:#254058;--brand:#2cc29f;--brand-ink:#04251d;--warn:#e5a93c;--bad:#ef7a6c;--hold:#173449;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.app,.login,.home{max-width:520px;margin:0 auto;padding:16px 16px 100px}
+.login{padding-top:56px}
+.login h1{font-size:30px;margin-bottom:6px}
+.login p.s{color:var(--mute);margin-bottom:18px}
+.login .btn{width:100%;margin-top:16px}
+h1,h2,h3,p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+.logo{font-weight:700;font-size:22px}
+.lead{color:var(--mute);margin:-6px 0 14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap;font:inherit;cursor:pointer}
+.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ad .h{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.ad .n{font-weight:700}
+.ad .rt{color:var(--warn);font-size:14px}
+.ad .sv{font-weight:500;margin-top:10px}
+.ad .ds{color:var(--mute);font-size:14px}
+.ad .f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.ad .pr{font-weight:700}
+.wallet{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;margin-bottom:16px}
+.wallet small{opacity:.75}
+.bal{font-size:34px;font-weight:700;margin:2px 0 12px}
+.wrow{display:flex;gap:18px;font-size:14px}
+.wrow b{display:block;font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+.row.bad{color:var(--bad)}
+.btn{border:0;font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.bad{background:none;border:1px solid var(--bad);color:var(--bad)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;display:block;width:100%;text-align:start;font:inherit;color:inherit}
+.deal .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.deal .t{font-weight:700}
+.deal .m{color:var(--mute);font-size:14px;margin-top:2px}
+.chip{font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--hold);white-space:nowrap}
+.chip.ok{background:var(--brand);color:var(--brand-ink)}
+.chip.wn{background:var(--warn);color:#fff}
+.chip.bd{background:var(--bad);color:#fff}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
+.sheet{position:fixed;inset:0;background:rgba(5,15,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px}
+.ltr{direction:ltr;text-align:right}
+html[dir=ltr] .ltr{text-align:left}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:center;color:var(--mute)}
+.steps li i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.steps li.done{color:var(--ink)}
+.steps li.done i{background:var(--brand);border-color:var(--brand)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1}
+.note{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+.note .btn{margin-top:10px}
+.tabs{position:fixed;inset-inline:0;bottom:0;max-width:520px;margin:0 auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button.on{color:var(--brand);font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px}.chat .m,.sy{color:var(--mute);font-size:12px}.msgs{max-height:200px;overflow:auto;display:grid;gap:6px;margin:8px 0}.msg{background:var(--hold);border-radius:12px;padding:6px 10px;font-size:14px;max-width:85%}.msg b{display:block;font-size:12px;opacity:.7}.msg.me{background:var(--brand);color:var(--brand-ink);justify-self:end}.sy{text-align:center}.cin{display:flex;gap:6px}.cin input{flex:1}.tabs button{position:relative}.tabs button[data-n="1"]::after{content:"";position:absolute;top:8px;inset-inline-start:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:488px;margin:auto;display:none;z-index:30}
+</style>
+</head>
+<body>
+<div class="home" id="home"></div>
+<div class="login" id="login"></div>
+<div class="app" id="app"></div>
+<div class="app" id="admin"></div>
+<nav class="tabs">
+  <button id="t1" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>الإعلانات</span></button>
+  <button id="t2" data-t="user"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>المستخدم</span></button>
+  <button id="t3" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lgl">EN</span></button>
+</nav>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var KEY="waseet-v3",ADMIN="0500000000";
+var S={me:null,users:{},deals:[],n:1,tix:[]};
+try{var x=localStorage.getItem(KEY);if(x)S=JSON.parse(x)}catch(e){}
+S.tix=S.tix||[];S.ads=S.ads||[];S.sups=S.sups||[];S.nt=S.nt||[];S.rt=S.rt||[];S.tx=S.tx||[];var LIST=[],q="";
+var tab="home",sub="menu",cat="الكل",pend=null,GUEST=false;try{GUEST=sessionStorage.getItem('waseet-guest')=='1'}catch(e){}
+var ADS=[
+{n:"سارة العتيبي",c:"تصميم",s:"تصميم شعارات وهوية بصرية",d:"شعار وألوان وخطوط وملف جاهز للطباعة، مع تعديلين مجانيين.",p:300,r:"4.9",ph:"0509999001"},
+{n:"فهد القحطاني",c:"برمجة",s:"تطوير مواقع ومتاجر إلكترونية",d:"موقع متجاوب مع لوحة تحكم وربط بوابة دفع.",p:1500,r:"4.8",ph:"0509999002"},
+{n:"نورة الدوسري",c:"تصوير",s:"تصوير منتجات ومناسبات",d:"جلسة تصوير احترافية مع تعديل الصور وتسليمها خلال 3 أيام.",p:400,r:"4.7",ph:"0509999003"},
+{n:"محمد الزهراني",c:"ترجمة",s:"ترجمة عربي وإنجليزي",d:"ترجمة دقيقة للمستندات والعقود مع مراجعة لغوية.",p:120,r:"4.9",ph:"0509999004"},
+{n:"خالد الشمري",c:"صيانة",s:"صيانة وتركيب مكيفات",d:"فحص وتنظيف وتعبئة غاز وتركيب، مع ضمان على العمل.",p:250,r:"4.6",ph:"0509999005"},
+{n:"ريم الحربي",c:"تسويق",s:"كتابة محتوى وإدارة حسابات",d:"خطة محتوى شهرية وتصاميم ونشر على منصات التواصل.",p:600,r:"4.8",ph:"0509999006"},
+{n:"عبدالله المطيري",c:"تعقيب",s:"تعقيب معاملات حكومية",d:"متابعة معاملاتك في الجهات الحكومية وتسليمها لك منجزة.",p:200,r:"4.8",ph:"0509999007"},
+{n:"ماجد السبيعي",c:"تعقيب",s:"تعقيب تراخيص وسجلات تجارية",d:"إصدار وتجديد السجلات والتراخيص ومتابعتها حتى الاعتماد.",p:350,r:"4.7",ph:"0509999008"}];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var ST={new:["بانتظار الإيداع",""],funded:["المبلغ محجوز","ok"],delivered:["بانتظار الاعتماد","wn"],released:["تم التحرير","ok"],disputed:["نزاع","bd"],cancelled:["ملغي",""]};
+function feeOf(a){var f=a<=1000?50:a*0.055;var v=f*0.15;return{f:f,v:v,t:f+v}}
+function fmt(n){return n.toLocaleString("ar-SA",{maximumFractionDigits:2})+" ر.س"}
+function toast(t,ms){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},ms||2600)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function dig(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\s/g,"")}
+function nm(p){return p==S.me?"أنا":(S.users[p]?S.users[p].name+(vOk(p)?" ✓":"")+" ("+p+")":p)}
+function mine(d){return d.rq==S.me||(d.pv==S.me&&d.pvIn)}
+function stl(d){return(d.s=="funded"&&!d.ok)?["بانتظار اعتماد الإدارة","wn"]:ST[d.s]}
+function sys(d,t){(d.msgs=d.msgs||[]).push({k:"sys",t:t,ts:Date.now()})}
+function isSup(p){return S.sups.some(function(s){return s.ph==p})}
+function isStaff(p){return p==ADMIN||isSup(p)}
+function supName(p){var s=S.sups.filter(function(x){return x.ph==p})[0];return s?s.n:"مشرف"}
+function supNames(){var l=S.sups.map(function(s){return s.n});while(l.length<3)l.push("المشرف "+(l.length+1));return l}
+function senderName(){var s=S.sups.filter(function(x){return x.ph==S.me})[0];return s?s.n:null}
+function staffPh(){return [ADMIN].concat(S.sups.map(function(s){return s.ph}))}
+function notify(p,t){S.nt.push({to:p,t:t,ts:Date.now(),r:0})}
+function unr(){return S.nt.filter(function(n){return n.to==S.me&&!n.r}).length}
+function ntf(d,a){var st=staffPh(),pv=d.pvIn?d.pv:null,X={fund:[st,"أودع طالب الخدمة المبلغ وبانتظار اعتمادك"],approve:[[d.rq,d.pv],"اعتُمد الإيداع وأُضيف مقدم الخدمة"],deliver:[[d.rq],"سلّم مقدم الخدمة، راجع واعتمد"],release:[[d.rq,pv],"حُرر المبلغ لمقدم الخدمة"],refund:[[d.rq],"أُعيد المبلغ إليك"],dispute:[st.concat([d.rq,pv]),"فُتح نزاع على الطلب"],expire:[st.concat([d.rq,pv]),"انتهت مدة الحجز وحُوّل الطلب إلى الإدارة"]}[a];if(X)X[0].forEach(function(p){if(p&&(a=="expire"||p!=S.me))notify(p,"الطلب "+d.no+": "+X[1])})}
+function showNt(){
+  var l=S.nt.filter(function(n){return n.to==S.me}).slice(-30).reverse();
+  open('<h2>الإشعارات</h2>'+(l.map(function(n){return '<div class="deal" style="cursor:default'+(n.r?'':';border-color:var(--brand)')+'"><div>'+esc(n.t)+'</div><div class="m">'+new Date(n.ts).toLocaleString("ar-SA",{dateStyle:"short",timeStyle:"short"})+'</div></div>'}).join("")||'<div class="empty">لا توجد إشعارات.</div>')+'<div class="acts"><button class="btn ghost" id="x">إغلاق</button></div>');
+  $("x").onclick=close;
+  S.nt.forEach(function(n){if(n.to==S.me)n.r=1});save();render();
+}
+function supForm(){
+  var h='<h2>المشرفون (3 كحد أقصى)</h2><p style="color:var(--mute)">يدخل المشرف برقم جواله ورمز التحقق، ويشارك في مجموعات الطلبات ويراجعها.</p>';
+  for(var i=0;i<3;i++){var s=S.sups[i]||{n:"",ph:""};h+='<label>المشرف '+(i+1)+'</label><input id="sn'+i+'" placeholder="الاسم" value="'+esc(s.n).replace(/"/g,"&quot;")+'"><input id="sp'+i+'" class="ltr" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="'+s.ph+'" style="margin-top:6px">'}
+  open(h+'<div class="acts"><button class="btn" id="ok">حفظ</button><button class="btn ghost" id="x">إلغاء</button></div>');
+  $("x").onclick=close;
+  $("ok").onclick=function(){var l=[],seen={};
+    for(var i=0;i<3;i++){var n=$("sn"+i).value.trim(),r=$("sp"+i).value.trim();if(!n&&!r)continue;
+      var p=normPhone(r);
+      if(!n||!p){toast("أكمل اسم ورقم جوال سعودي صحيح للمشرف "+(i+1));return}
+      if(p==ADMIN||seen[p]){toast("الرقم مكرر أو محجوز: "+p);return}
+      seen[p]=1;l.push({n:n,ph:p})}
+    S.sups=l;save();close();render();toast("تم حفظ المشرفين")};
+}
+function nextNo(){var u={};S.deals.forEach(function(d){if(d.no)u[d.no]=1});for(var i=1;i<=99999;i++){if(i>999&&i<10000)i=10000;var n=i<1000?"00"+("00"+i).slice(-3):String(i);if(!u[n])return n}return null}
+function chk(){var ch=0;S.deals.forEach(function(d){if(!d.no){d.no=nextNo()||"—";ch=1}if((d.s=="funded"||d.s=="delivered")&&d.fundedAt&&Date.now()>d.fundedAt+(d.days||7)*864e5){d.s="disputed";sys(d,"انتهت مدة حجز المبلغ، وحُوّل التعميد إلى الإدارة");ch=1;ntf(d,"expire")}});if(ch)save()}
+function role(d){return d.rq==S.me?"rq":"pv"}
+function open(html){$("panel").innerHTML=html;$("sheet").classList.add("open")}
+function close(){$("sheet").classList.remove("open")}
+
+function render(){
+  chk();
+  var T=tab=="home",ok=S.me&&S.users[S.me],ad=isStaff(S.me);
+  $("home").style.display=T?"block":"none";
+  $("login").style.display=(!T&&!ok)?"block":"none";
+  $("admin").style.display=(!T&&ok&&ad)?"block":"none";
+  $("app").style.display=(!T&&ok&&!ad)?"block":"none";
+  $("t1").className=T?"on":"";$("t2").className=T?"":"on";$("t2").setAttribute("data-n",S.me&&unr()?"1":"");
+  if(T)renderHome();else if(!ok){if(GUEST)renderGuest();else loginPhone()}else if(ad)renderAdmin();else renderUser();
+}
+
+/* صفحة الإعلانات */
+function avgR(a){var l=(S.rt||[]).filter(function(x){return x.ph==a.ph}),t=0;l.forEach(function(x){t+=x.v});var b=parseFloat(a.r);if(isNaN(b))return l.length?(t/l.length).toFixed(1):"جديد";return((b*5+t)/(5+l.length)).toFixed(1)}
+function homeList(){var h="",n=0,k=q.trim();
+  LIST.forEach(function(a,i){if(cat!="الكل"&&a.c!=cat)return;if(k&&(a.n+" "+a.s+" "+a.d+" "+a.c).indexOf(k)<0)return;n++;
+    h+='<div class="ad"><div class="h"><div class="av">'+esc(a.n[0])+'</div><div><div class="n">'+esc(a.n)+(vOk(a.ph)?' <span class="chip ok">موثّق</span>':'')+'</div><div class="rt">★ '+avgR(a)+' · '+esc(a.c)+'</div></div></div><div class="sv">'+esc(a.s)+'</div><div class="ds">'+esc(a.d)+'</div><div class="f"><span class="pr">يبدأ من '+fmt(a.p)+'</span><button class="btn" data-ad="'+i+'">اطلب الخدمة</button></div></div>'});
+  if(!n)h='<div class="empty">لا توجد نتائج مطابقة لبحثك.</div>';
+  $("hl").innerHTML=h}
+function renderHome(){
+  LIST=ADS.concat(S.ads.filter(function(a){return a.st=="ok"}));var cs=["الكل"];LIST.forEach(function(a){if(cs.indexOf(a.c)<0)cs.push(a.c)});
+  var h='<div class="top"><div class="logo">إنجاز للتعميد</div>'+(GUEST&&!S.me?'<span class="chip">وضع الضيف</span>':'')+'</div><p class="lead">اختر مقدم الخدمة، ومبلغك يبقى محفوظاً عند المنصة حتى تستلم العمل.</p><input id="hq" type="search" aria-label="بحث" placeholder="ابحث عن خدمة أو مقدم خدمة" value="'+esc(q).replace(/"/g,"&quot;")+'" style="margin-bottom:10px"><div class="cats">'+
+  cs.map(function(c){return '<button class="cat '+(c==cat?"on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div><div id="hl"></div><p class="note">الإعلانات في هذه النسخة تجريبية.</p>';
+  $("home").innerHTML=h;homeList();
+}
+$("home").oninput=function(e){if(e.target.id=="hq"){q=e.target.value;homeList()}};
+$("home").onclick=function(e){
+  var c=e.target.closest("[data-cat]"),b=e.target.closest("[data-ad]");
+  if(c){cat=c.dataset.cat;renderHome()}
+  if(b){var a=LIST[b.dataset.ad];
+    if(!S.me){if(GUEST){toast("الضيف لا يستطيع طلب الخدمة، سجّل دخولك أولاً");return}pend=a;tab="user";toast("سجّل دخولك لفتح التعميد");render();return}
+    if(isStaff(S.me)){toast("حسابات الإدارة والمشرفين لا تفتح تعميدات");return}
+    newDeal(a)}
+};
+
+/* تسجيل الدخول برقم الجوال */
+function endGuest(){GUEST=false;try{sessionStorage.removeItem('waseet-guest')}catch(e){}}
+function renderGuest(){
+  var L=['فتح تعميد جديد','طلب خدمة من الإعلانات','نشر إعلان خدمة'].map(function(t){return '<div class="row" style="cursor:default;opacity:.65"><span>'+t+'</span><span class="chip">للأعضاء فقط</span></div>'}).join('');
+  $("login").innerHTML='<h1>أنت تتصفح كضيف</h1><p class="s">تستطيع تصفح الإعلانات ورؤية التطبيق، لكن لا يمكنك طلب خدمة أو فتح تعميد أو نشر إعلان.</p>'+L+'<div class="sum"><b>كيف تعمل المنصة؟</b><ol style="padding-inline-start:20px;margin:8px 0 0;font-size:14px"><li>تختار مقدم خدمة أو تفتح ملف تعميد.</li><li>تفتح تعميداً وتودع المبلغ فيُحجز عند المنصة.</li><li>بعد الاعتماد والإنجاز يُحرر المبلغ إلى مقدم الخدمة، أو يعود إلى طالب الخدمة في حال عدم الإنجاز.</li></ol></div><button class="btn" id="gl">تسجيل الدخول أو إنشاء حساب</button><button class="btn ghost" id="gb">العودة لتصفح الإعلانات</button>';
+  $("gl").onclick=function(){endGuest();render()};
+  $("gb").onclick=function(){tab="home";render()};
+}
+function loginPhone(){
+  $("login").innerHTML='<h1>تسجيل الدخول</h1><p class="s">أدخل رقم جوالك وسنرسل لك رمز تحقق.</p><label for="ph">رقم الجوال</label><input id="ph" class="ltr" type="tel" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx" autocomplete="tel"><button class="btn" id="send">إرسال رمز التحقق</button><button class="btn ghost" id="guest">تصفح كضيف</button>';
+  $("guest").onclick=function(){GUEST=true;try{sessionStorage.setItem('waseet-guest','1')}catch(e){}tab="home";render()};
+  $("send").onclick=function(){
+    var p=dig($("ph").value);
+    if(!/^05\d{8}$/.test(p)){toast("أدخل رقم جوال سعودي صحيح يبدأ بـ 05");return}
+    var c=String(Math.floor(1000+Math.random()*9000));
+    toast("رمز التحقق التجريبي: "+c,9000);loginCode(p,c)};
+}
+function loginCode(p,c){
+  var isNew=!S.users[p]&&!isStaff(p);
+  $("login").innerHTML='<h1>رمز التحقق</h1><p class="s">أدخل الرمز المرسل إلى '+p+'.</p><label for="cd">الرمز</label><input id="cd" class="ltr" type="tel" inputmode="numeric" maxlength="4">'+(isNew?'<label for="nn">اسمك</label><input id="nn" placeholder="الاسم الذي يظهر للطرف الآخر">':'')+'<button class="btn" id="ver">تأكيد ودخول</button><button class="btn ghost" id="bk">تغيير الرقم</button>';
+  $("bk").onclick=loginPhone;
+  $("ver").onclick=function(){
+    if(dig($("cd").value)!==c){toast("الرمز غير صحيح");return}
+    if(isNew){var n=$("nn").value.trim();if(!n){toast("اكتب اسمك");return}S.users[p]={name:n,bal:5000}}
+    if(isStaff(p)&&!S.users[p])S.users[p]={name:p==ADMIN?"الإدارة":supName(p),bal:0};
+    S.me=p;sub="menu";endGuest();save();
+    if(pend&&!isStaff(p)){var a=pend;pend=null;tab="home";render();newDeal(a)}else{pend=null;render()}};
+}
+
+/* صفحة المستخدم */
+function renderUser(){
+  var u=S.users[S.me],mc=S.deals.filter(mine),held=0,act=0;
+  mc.forEach(function(d){if(d.s=="funded"||d.s=="delivered"||d.s=="disputed"){held+=d.amt;act++}else if(d.s=="new")act++});
+  var h="";
+  if(sub=="myads"){h=myAdsHTML()}else if(sub=="history"){
+    h='<div class="top"><div class="logo">التعميدات السابقة</div><button class="btn ghost" data-go="menu">رجوع</button></div>';
+    mc.slice().reverse().forEach(function(d){
+      var c=stl(d),r=role(d),o=r=="rq"?d.pv:d.rq;
+      h+='<button class="deal" data-id="'+d.id+'"><div class="r"><span class="t">'+esc(d.title)+'</span><span class="chip '+c[1]+'">'+c[0]+'</span></div><div class="m">طلب '+d.no+' · '+(r=="rq"?"أنت طالب الخدمة":"أنت مقدم الخدمة")+' · '+esc(nm(o))+' · '+fmt(d.amt)+'</div></button>'});
+    if(!mc.length)h+='<div class="empty">لا توجد تعميدات بعد. افتح تعميداً جديداً من صفحة المستخدم أو اطلب خدمة من الإعلانات.</div>';
+  }else{
+    h='<div class="top"><div><div class="logo">'+esc(u.name)+(vOk(S.me)?' <span class="chip ok">موثّق</span>':'')+'</div><div class="lead" style="margin:0">'+S.me+'</div></div></div>'+
+    '<div class="wallet"><small>رصيد محفظتك</small><div class="bal">'+fmt(u.bal)+'</div><div class="wrow"><div><small>مبالغ في الوساطة</small><b>'+fmt(held)+'</b></div><div><small>تعميدات نشطة</small><b>'+act.toLocaleString("ar-SA")+'</b></div></div></div>'+
+    '<div class="acts" style="margin:-6px 0 12px"><button class="btn" data-go="topup">شحن المحفظة</button><button class="btn ghost" data-go="wd">سحب الرصيد</button></div><button class="row" data-go="new"><span>فتح تعميد جديد</span><span>‹</span></button>'+
+    '<button class="row" data-go="nt"><span>الإشعارات'+(unr()?' ('+unr().toLocaleString("ar-SA")+')':'')+'</span><span>‹</span></button>'+
+    '<button class="row" data-go="ver"><span>توثيق الملف (اختياري)</span><span class="chip '+vst(u)[1]+'">'+vst(u)[0]+'</span></button>'+
+    '<button class="row" data-go="myads"><span>إعلاناتي (نشر إعلان خدمة)</span><span>‹</span></button>'+
+    '<button class="row" data-go="history"><span>مراجعة التعميدات السابقة</span><span>‹</span></button>'+
+    '<button class="row bad" data-go="out"><span>تسجيل خروج</span><span>‹</span></button>'+
+    '<button class="row" data-go="help"><span>تواصل مع الدعم</span><span>‹</span></button>'+
+    '<p class="note">نسخة تجريبية: الأرصدة افتراضية. رسوم الوساطة 50 ر.س للتعميدات حتى 1000 ر.س، و5.5% لما فوقها، مع ضريبة حكومية 15% على الرسوم، وتُضاف على طالب الخدمة عند الإيداع.<br><button class="btn ghost" data-go="reset">مسح بيانات التجربة</button></p>';
+  }
+  $("app").innerHTML=h;
+}
+function ea(s){return esc(s||"").replace(/"/g,"&quot;")}
+function vst(u){var v=u&&u.ver;return !v?["غير موثّق",""]:v.st=="ok"?["موثّق","ok"]:v.st=="no"?["مرفوض","bd"]:["قيد المراجعة","wn"]}
+function vOk(p){var u=S.users[p];return !!(u&&u.ver&&u.ver.st=="ok")}
+function verForm(){var u=S.users[S.me],v=u.ver||{},s=vst(u);
+  open('<h2>توثيق الملف</h2><p style="color:var(--mute)">اختياري تماماً ولا يمنعك من استخدام المنصة. بعد اعتماد الإدارة تظهر شارة «موثّق» بجانب اسمك لرفع ثقة الطرف الآخر. بياناتك لا تظهر إلا للإدارة.</p><div class="sum"><div><span>الحالة</span><span class="chip '+s[1]+'">'+s[0]+'</span></div></div><label for="vn">الاسم الكامل كما في الهوية</label><input id="vn" value="'+ea(v.n)+'"><label for="vi">رقم الهوية الوطنية أو الإقامة</label><input id="vi" class="ltr" inputmode="numeric" maxlength="10" value="'+ea(v.id)+'"><label for="vc">المدينة (اختياري)</label><input id="vc" value="'+ea(v.c)+'"><label for="vt">نبذة عنك أو عن خدمتك (اختياري)</label><textarea id="vt" rows="2">'+esc(v.t||"")+'</textarea><div class="acts"><button class="btn" id="ok">إرسال للتوثيق</button><button class="btn ghost" id="x">إغلاق</button></div>');
+  $("x").onclick=close;
+  $("ok").onclick=function(){var n=$("vn").value.trim(),i=dig($("vi").value);
+    if(n.length<3){toast("اكتب الاسم الكامل");return}
+    if(!/^[12]\d{9}$/.test(i)){toast("رقم الهوية أو الإقامة 10 أرقام يبدأ بـ 1 أو 2");return}
+    u.ver={n:n,id:i,c:$("vc").value.trim(),t:$("vt").value.trim(),st:"pending",ts:Date.now()};
+    staffPh().forEach(function(p){notify(p,"طلب توثيق جديد من "+u.name)});
+    save();close();render();toast("أُرسل طلب التوثيق للمراجعة")};
+}
+function walletForm(k){var up=k=="topup",u=S.users[S.me];
+  open('<h2>'+(up?"شحن المحفظة":"سحب الرصيد")+'</h2><p style="color:var(--mute)">'+(up?"شحن تجريبي بأرصدة افتراضية (حتى 50,000 ر.س للعملية).":"الرصيد المتاح: "+fmt(u.bal))+'</p><label for="wm">المبلغ (ر.س)</label><input id="wm" type="number" inputmode="decimal" min="0" step="any">'+(up?'':'<label for="wi">رقم الآيبان</label><input id="wi" class="ltr" maxlength="29" placeholder="SA0000000000000000000000">')+'<div class="acts"><button class="btn" id="ok">'+(up?"شحن":"إرسال طلب السحب")+'</button><button class="btn ghost" id="x">إلغاء</button></div>');
+  $("x").onclick=close;
+  $("ok").onclick=function(){var a=parseFloat($("wm").value);
+    if(!(a>0)){toast("أدخل المبلغ");return}
+    if(up){if(a>50000){toast("الحد الأقصى للشحن 50,000 ر.س");return}u.bal+=a;S.tx.push({ph:S.me,k:"topup",a:a,ts:Date.now()});toast("تم شحن "+fmt(a))}
+    else{var ib=$("wi").value.replace(/\s/g,"").toUpperCase();
+      if(!/^SA\d{22}$/.test(ib)){toast("الآيبان يبدأ بـ SA ويتبعه 22 رقماً");return}
+      if(a>u.bal){toast("المبلغ أكبر من رصيدك");return}
+      u.bal-=a;S.tx.push({ph:S.me,k:"wd",a:a,ib:ib,ts:Date.now()});staffPh().forEach(function(p){notify(p,"طلب سحب "+fmt(a)+" من "+nm(S.me))});toast("أُرسل طلب السحب للإدارة")}
+    save();close();render()};
+}
+function rateHTML(d,r){if(d.s!="released"||r!="rq")return"";
+  if(d.rate)return'<div class="sum"><div><span>تقييمك لمقدم الخدمة</span><b>'+"★".repeat(d.rate)+"☆".repeat(5-d.rate)+'</b></div></div>';
+  var b="";for(var i=1;i<=5;i++)b+='<button class="cat" data-rate="'+i+'" aria-label="'+i+' من 5">'+i+' ★</button>';
+  return'<div class="sum"><b>قيّم مقدم الخدمة</b><div class="cats" style="margin:8px 0 0">'+b+'</div></div>'}
+function support(){
+  var W="966501993486";
+  open('<h2>تواصل مع الدعم</h2><p style="color:var(--mute);margin-top:4px">اكتب رسالتك هنا أو تواصل مع شعوان الأنصاري عبر واتساب.</p><div class="sum"><div><span>الاسم</span><b>شعوان الأنصاري</b></div><div><span>الرقم</span><b style="direction:ltr;unicode-bidi:embed">0501993486</b></div></div><label for="sm">رسالتك</label><textarea id="sm" rows="3" placeholder="مثال: أحتاج مساعدة في تعميد"></textarea><div class="acts"><button class="btn" id="ok">إرسال داخل التطبيق</button><a class="btn ghost" id="wa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">واتساب</a></div><div class="acts"><button class="btn ghost" id="x">إغلاق</button></div>');
+  function u(){$("wa").href="https://wa.me/"+W+"?text="+encodeURIComponent($("sm").value.trim())}
+  u();$("sm").oninput=u;$("x").onclick=close;
+  $("ok").onclick=function(){var t=$("sm").value.trim();if(!t){toast("اكتب رسالتك أولاً");return}
+    S.tix.push({ph:S.me,t:t});save();close();toast("وصلت رسالتك إلى الدعم")};
+}
+$("app").onclick=function(e){
+  var g=e.target.closest("[data-go]"),d=e.target.closest(".deal");
+  if(d){detail(d.dataset.id);return}
+  if(!g)return;var k=g.dataset.go;
+  if(k=="new")newDeal();
+  else if(k=="history"||k=="menu"||k=="myads"){sub=k;renderUser()}
+  else if(k=="adnew")adForm();
+  else if(k=="nt")showNt();
+  else if(k=="help")support();else if(k=="topup"||k=="wd")walletForm(k);else if(k=="ver")verForm();
+  else if(k=="out")logout();
+  else if(k=="reset"){S={me:null,users:{},deals:[],n:1,tix:[],ads:[],sups:[],nt:[],rt:[],tx:[]};save();tab="home";render();toast("تم مسح بيانات التجربة")}
+};
+function logout(){S.me=null;sub="menu";tab="home";save();render()}
+
+function normPhone(s){s=dig(s).replace(/^(\+|00)/,"");if(s.indexOf("966")==0)s=s.slice(3);if(s[0]=="0")s=s.slice(1);return /^5\d{8}$/.test(s)?"0"+s:null}
+function newDeal(ad){
+  open('<h2>فتح تعميد جديد</h2>'+
+  '<label for="t">نوع الخدمة</label><input id="t" list="tl" placeholder="مثال: تصميم شعار"><datalist id="tl"><option value="تصميم"><option value="برمجة"><option value="تصوير"><option value="ترجمة"><option value="صيانة"><option value="تسويق"><option value="تعقيب"></datalist>'+
+  '<label for="d">المطلوب من مقدم الخدمة بالتفصيل</label><textarea id="d" rows="4" placeholder="اذكر بالضبط ما تريد تسليمه وشروط قبوله"></textarea>'+
+  '<label for="o">رقم جوال مقدم الخدمة (سعودي)</label><input id="o" class="ltr" type="tel" inputmode="numeric" placeholder="05xxxxxxxx">'+
+  '<label for="a">مبلغ الخدمة (ر.س)</label><input id="a" type="number" inputmode="decimal" min="0" step="any">'+
+  '<label for="n">عدد أيام حجز المبلغ</label><input id="n" type="number" inputmode="numeric" min="1" max="90" value="7">'+
+  '<div class="sum" id="brk" style="display:none"></div>'+
+  '<details class="sum"><summary>الشروط والبنود</summary><ol style="padding-inline-start:20px;margin:8px 0 0;font-size:14px"><li>يُحجز المبلغ لدى المنصة ولا يُسلَّم لمقدم الخدمة إلا بعد اعتماد طالب الخدمة للتسليم.</li><li>رسوم الوساطة والضريبة الحكومية يتحملها طالب الخدمة وتُضاف على المبلغ عند الإيداع.</li><li>مدة حجز المبلغ هي المدة التي حددها طالب الخدمة، وتبدأ من لحظة الإيداع.</li><li>عند وجود خلاف يُجمَّد المبلغ وتراجع الإدارة التعميد وتقرر التحرير أو الإرجاع.</li><li>عند الإرجاع يُعاد لطالب الخدمة كل ما دفعه، وبعد التحرير لا تُسترد الرسوم.</li><li>يلتزم الطرفان بصحة المعلومات المدخلة وبأن الخدمة مشروعة نظاماً.</li></ol></details>'+
+  '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="ag" type="checkbox" style="width:auto">أوافق على الشروط والبنود</label>'+
+  '<div class="acts"><button class="btn" id="ok">فتح التعميد</button><button class="btn ghost" id="x">إلغاء</button></div>');
+  if(ad&&ad.ph){$("o").value=ad.ph;$("t").value=ad.s;$("a").value=ad.p}
+  function brk(){var a=parseFloat($("a").value),b=$("brk");if(!(a>0)){b.style.display="none";return}var F=feeOf(a);b.style.display="block";b.innerHTML='<div><span>مبلغ الخدمة</span><span>'+fmt(a)+'</span></div><div><span>رسوم الوساطة</span><span>'+fmt(F.f)+'</span></div><div><span>ضريبة حكومية 15%</span><span>'+fmt(F.v)+'</span></div><div><b>المبلغ المطلوب تحويله</b><b>'+fmt(a+F.t)+'</b></div>'}
+  $("a").oninput=brk;brk();$("x").onclick=close;
+  $("ok").onclick=function(){
+    var t=$("t").value.trim(),d=$("d").value.trim(),p=normPhone($("o").value),a=parseFloat($("a").value),n=parseInt($("n").value,10);
+    if(!t){toast("اكتب نوع الخدمة");return}
+    if(d.length<10){toast("اشرح المطلوب بالتفصيل (10 أحرف على الأقل)");return}
+    if(!p){toast("أدخل رقم جوال سعودي صحيح لمقدم الخدمة");return}
+    if(p==S.me){toast("لا يمكن فتح تعميد مع رقمك");return}
+    if(!(a>0)){toast("أدخل مبلغ الخدمة");return}
+    if(!(n>=1&&n<=90)){toast("أيام الحجز من 1 إلى 90");return}
+    if(!$("ag").checked){toast("وافق على الشروط والبنود أولاً");return}
+    var no=nextNo();if(!no){toast("اكتمل نطاق أرقام الطلبات");return}var id=S.n++;S.deals.push({id:id,no:no,title:t,desc:d,amt:a,days:n,s:"new",rq:S.me,pv:p,msgs:[{k:"sys",t:"أُنشئت مجموعة الطلب "+no+": طالب الخدمة مع 3 مشرفين. يُضاف مقدم الخدمة بعد التحويل واعتماد الإدارة.",ts:Date.now()}]});
+    staffPh().forEach(function(p){notify(p,"طلب جديد رقم "+no)});
+    save();close();tab="user";sub="history";render();detail(id);toast("تم فتح الطلب رقم "+no+"، أودع المبلغ لحجزه")};
+}
+function detail(id){
+  var d=S.deals.filter(function(x){return x.id==id})[0];if(!d||!mine(d))return;
+  var o=["new","funded","delivered","released"],i=o.indexOf(d.s),r=role(d);
+  var lab=["فُتح التعميد","أُودع المبلغ لدى المنصة","سُلّمت الخدمة","حُرر المبلغ لمقدم الخدمة"];
+  var steps=lab.map(function(l,k){return '<li class="'+(k<=i?"done":"")+'"><i></i>'+l+'</li>'}).join("");
+  if(d.s=="disputed")steps+='<li class="done"><i></i>تم فتح نزاع، المنصة تراجع التعميد</li>';
+  if(d.s=="cancelled")steps='<li class="done"><i></i>أُلغي التعميد</li>';
+  var F=feeOf(d.amt),a="";
+  if(r=="rq"){
+    if(d.s=="new")a='<button class="btn" data-a="fund">إيداع '+fmt(d.amt+F.t)+'</button><button class="btn ghost" data-a="cancel">إلغاء</button>';
+    if(d.s=="delivered")a='<button class="btn" data-a="release">اعتماد وتحرير المبلغ</button><button class="btn bad" data-a="dispute">فتح نزاع</button>';
+    if(d.s=="funded")a='<button class="btn bad" data-a="dispute">فتح نزاع</button>';
+  }else{
+    if(d.s=="funded")a='<button class="btn" data-a="deliver">تم تسليم الخدمة</button><button class="btn bad" data-a="dispute">فتح نزاع</button>';
+    if(d.s=="new")a='<button class="btn ghost" data-a="cancel">رفض التعميد</button>';
+  }
+  if(d.s=="disputed")a='<p style="color:var(--mute);width:100%">النزاع عند الإدارة، وستقرر لمن يذهب المبلغ.</p>';
+  open('<div style="display:flex;justify-content:space-between;gap:8px"><h2>'+esc(d.title)+'</h2><span class="chip '+stl(d)[1]+'">'+stl(d)[0]+'</span></div>'+
+  (d.desc?'<p style="color:var(--mute);margin-top:6px">'+esc(d.desc)+'</p>':'')+
+  '<div class="sum"><div><span>رقم الطلب</span><b>'+d.no+'</b></div><div><span>طالب الخدمة</span><b>'+esc(nm(d.rq))+'</b></div><div><span>مقدم الخدمة</span><b>'+esc(nm(d.pv))+'</b></div><div><span>مبلغ الخدمة</span><b>'+fmt(d.amt)+'</b></div><div><span>رسوم الوساطة</span><span>'+fmt(F.f)+'</span></div><div><span>ضريبة حكومية 15%</span><span>'+fmt(F.v)+'</span></div><div><span>إجمالي ما يدفعه طالب الخدمة</span><b>'+fmt(d.amt+F.t)+'</b></div><div><span>يستلم مقدم الخدمة</span><b>'+fmt(d.amt)+'</b></div><div><span>مدة حجز المبلغ</span><span>'+(d.days||7).toLocaleString("ar-SA")+' أيام</span></div>'+((d.fundedAt&&(d.s=="funded"||d.s=="delivered"))?'<div><span>ينتهي الحجز في</span><span>'+new Date(d.fundedAt+(d.days||7)*864e5).toLocaleDateString("ar-SA")+'</span></div>':'')+'</div>'+
+  '<ul class="steps">'+steps+'</ul>'+rateHTML(d,r)+chatHTML(d,false)+'<div class="acts">'+a+'<button class="btn ghost" id="x">إغلاق</button></div>');
+  $("x").onclick=close;
+  Array.prototype.forEach.call($("panel").querySelectorAll("[data-a]"),function(b){b.onclick=function(){act(d,b.dataset.a)}});chatWire(d,false);
+  Array.prototype.forEach.call($("panel").querySelectorAll("[data-rate]"),function(b){b.onclick=function(){var v=parseInt(b.dataset.rate,10);d.rate=v;S.rt.push({ph:d.pv,v:v});notify(d.pv,"قيّمك طالب الخدمة "+v+" من 5 في الطلب "+d.no);save();detail(d.id);toast("شكراً لتقييمك")}});
+}
+function act(d,a){
+  var rq=S.users[d.rq],pv=S.users[d.pv];
+  if(a=="fund"){var tot=d.amt+feeOf(d.amt).t;if(rq.bal<tot){toast("رصيدك لا يكفي، المطلوب "+fmt(tot));return}rq.bal-=tot;d.s="funded";d.fundedAt=Date.now();toast("حُجز المبلغ عند المنصة")}
+  else if(a=="deliver"){d.s="delivered";toast("أُبلغ طالب الخدمة بالتسليم")}
+  else if(a=="release"){if(pv)pv.bal+=d.amt;d.s="released";toast("حُرر المبلغ لمقدم الخدمة")}
+  else if(a=="refund"){if(rq)rq.bal+=d.amt+feeOf(d.amt).t;d.s="cancelled";toast("أُعيد المبلغ لطالب الخدمة")}
+  else if(a=="dispute"){d.s="disputed";toast("فُتح نزاع وجُمّد المبلغ")}
+  else if(a=="cancel"){d.s="cancelled";toast("أُلغي التعميد")}else if(a=="approve"){d.ok=true;d.pvIn=true;toast("تم الاعتماد وأُضيف مقدم الخدمة")}
+  var LB={fund:"أودع طالب الخدمة المبلغ وبانتظار اعتماد الإدارة",approve:"اعتمدت الإدارة الإيداع وأُضيف مقدم الخدمة إلى المجموعة",deliver:"أعلن مقدم الخدمة تسليم الخدمة",release:"حُرر المبلغ لمقدم الخدمة",refund:"أُعيد المبلغ لطالب الخدمة",dispute:"فُتح نزاع وجُمّد المبلغ",cancel:"أُلغي التعميد"};if(LB[a])sys(d,LB[a]);ntf(d,a);
+  save();close();render();
+}
+
+/* الإدارة */
+function chatHTML(d,adm){
+  var me=adm?"s":role(d);
+  var ms=(d.msgs||[]).map(function(m){
+    if(m.k=="sys")return '<div class="sy m">'+esc(m.t)+'</div>';
+    var w=m.k=="rq"?"طالب الخدمة":m.k=="pv"?"مقدم الخدمة":m.n;
+    return '<div class="msg'+(m.k==me?" me":"")+'"><b>'+esc(w)+'</b>'+esc(m.t)+'</div>'}).join("");
+  return '<div class="chat"><b>مجموعة الطلب '+d.no+'</b><div class="m">الأعضاء: طالب الخدمة، المشرفون الثلاثة'+(d.pvIn?"، مقدم الخدمة":"")+'</div><div class="msgs">'+ms+'</div>'+(adm&&!senderName()?'<select id="sp" style="margin-bottom:6px">'+supNames().map(function(n){return '<option>'+esc(n)+'</option>'}).join("")+'</select>':'')+'<div class="cin"><input id="ci" placeholder="اكتب رسالة"><button class="btn" id="cs">إرسال</button></div></div>';
+}
+function chatWire(d,adm){
+  $("cs").onclick=function(){var t=$("ci").value.trim();if(!t)return;
+    (d.msgs=d.msgs||[]).push({k:adm?"s":role(d),n:adm?(senderName()||$("sp").value):"",t:t,ts:Date.now()});
+    var o=adm?[d.rq,d.pvIn?d.pv:null]:(role(d)=="rq"?staffPh().concat(d.pvIn?[d.pv]:[]):staffPh().concat([d.rq]));o.forEach(function(p){if(p&&p!=S.me)notify(p,"رسالة جديدة في مجموعة الطلب "+d.no)});
+    save();if(adm)adminDeal(d.id);else detail(d.id)};
+  var m=$("panel").querySelector(".msgs");if(m)m.scrollTop=m.scrollHeight;
+}
+function myAdsHTML(){
+  var L={pending:["قيد المراجعة","wn"],ok:["منشور","ok"],no:["مرفوض","bd"]};
+  var h='<div class="top"><div class="logo">إعلاناتي</div><button class="btn ghost" data-go="menu">رجوع</button></div><button class="btn" data-go="adnew" style="width:100%;margin-bottom:12px">إعلان جديد</button>';
+  var l=S.ads.filter(function(a){return a.ph==S.me});
+  l.slice().reverse().forEach(function(a){h+='<div class="ad"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(a.s)+'</b><span class="chip '+L[a.st][1]+'">'+L[a.st][0]+'</span></div><div class="ds">'+esc(a.d)+'</div><div class="pr">يبدأ من '+fmt(a.p)+'</div></div>'});
+  if(!l.length)h+='<div class="empty">لم تنشر إعلاناً بعد. يظهر إعلانك في الصفحة الرئيسية بعد مراجعة الإدارة.</div>';
+  return h;
+}
+function adForm(){
+  open('<h2>إعلان جديد</h2><label for="ac">التصنيف</label><select id="ac"><option>تصميم</option><option>برمجة</option><option>تصوير</option><option>ترجمة</option><option>صيانة</option><option>تسويق</option><option>تعقيب</option><option>أخرى</option></select><label for="as">عنوان الخدمة</label><input id="as" placeholder="مثال: تصميم شعارات وهوية"><label for="ad">وصف الخدمة</label><textarea id="ad" rows="3"></textarea><label for="ap">السعر يبدأ من (ر.س)</label><input id="ap" type="number" inputmode="decimal" min="0" step="any"><div class="acts"><button class="btn" id="ok">إرسال للمراجعة</button><button class="btn ghost" id="x">إلغاء</button></div>');
+  $("x").onclick=close;
+  $("ok").onclick=function(){var s=$("as").value.trim(),d=$("ad").value.trim(),p=parseFloat($("ap").value);
+    if(s.length<3){toast("اكتب عنوان الخدمة");return}
+    if(d.length<10){toast("اكتب وصفاً لا يقل عن 10 أحرف");return}
+    if(!(p>0)){toast("أدخل السعر");return}
+    S.ads.push({id:S.n++,n:S.users[S.me].name,c:$("ac").value,s:s,d:d,p:p,r:"جديد",ph:S.me,st:"pending"});staffPh().forEach(function(p){notify(p,"إعلان جديد بانتظار المراجعة")});
+    save();close();render();toast("أُرسل إعلانك لمراجعة الإدارة")};
+}
+function adminDeal(id){
+  var d=S.deals.filter(function(x){return x.id==id})[0];if(!d)return;
+  var F=feeOf(d.amt),a="",c=stl(d);
+  if(d.s=="funded"&&!d.ok)a='<button class="btn" data-a="approve">اعتماد الإيداع وإضافة مقدم الخدمة</button>';
+  if(d.s=="disputed")a='<button class="btn" data-a="release">تحرير لمقدم الخدمة</button><button class="btn ghost" data-a="refund">إرجاع لطالب الخدمة</button>';
+  open('<div style="display:flex;justify-content:space-between;gap:8px"><h2>'+esc(d.title)+'</h2><span class="chip '+c[1]+'">'+c[0]+'</span></div><p style="color:var(--mute);margin-top:6px">'+esc(d.desc||"")+'</p><div class="sum"><div><span>رقم الطلب</span><b>'+d.no+'</b></div><div><span>طالب الخدمة</span><b>'+esc(nm(d.rq))+'</b></div><div><span>مقدم الخدمة</span><b>'+esc(nm(d.pv))+'</b></div><div><span>مبلغ الخدمة</span><b>'+fmt(d.amt)+'</b></div><div><span>المدفوع من طالب الخدمة</span><b>'+fmt(d.amt+F.t)+'</b></div><div><span>مدة الحجز</span><span>'+(d.days||7).toLocaleString("ar-SA")+' أيام</span></div></div>'+chatHTML(d,true)+'<div class="acts">'+a+'<button class="btn ghost" id="x">إغلاق</button></div>');
+  $("x").onclick=close;
+  Array.prototype.forEach.call($("panel").querySelectorAll("[data-a]"),function(b){b.onclick=function(){act(d,b.dataset.a)}});
+  chatWire(d,true);
+}
+function renderAdmin(){
+  var D=S.deals,pd=D.filter(function(d){return d.s=="funded"&&!d.ok}),dis=D.filter(function(d){return d.s=="disputed"}),ads=S.ads.filter(function(a){return a.st=="pending"}),fees=0,hold=0;
+  D.forEach(function(d){if(d.s=="released")fees+=feeOf(d.amt).t;if(d.s=="funded"||d.s=="delivered"||d.s=="disputed")hold+=d.amt});
+  function card(d){var c=stl(d);return '<button class="deal" data-d="'+d.id+'"><div class="r"><span class="t">'+esc(d.title)+'</span><span class="chip '+c[1]+'">'+c[0]+'</span></div><div class="m">طلب '+d.no+' · '+esc(nm(d.rq))+' ← '+esc(d.pv)+' · '+fmt(d.amt)+'</div></button>'}
+  function sec(t,n){return '<div class="sec"><h2 style="font-size:18px">'+t+'</h2><span class="chip">'+n.toLocaleString("ar-SA")+'</span></div>'}
+  var h='<div class="top"><div class="logo">إنجاز للتعميد · الإدارة</div><button class="btn ghost" id="aout">تسجيل خروج</button></div><div class="wallet"><small>إجمالي الرسوم والضريبة المحصّلة</small><div class="bal">'+fmt(fees)+'</div><div class="wrow"><div><small>مبالغ في الوساطة</small><b>'+fmt(hold)+'</b></div></div></div>';
+  h+='<button class="row" data-nt="1"><span>الإشعارات'+(unr()?' ('+unr().toLocaleString("ar-SA")+')':'')+'</span><span>‹</span></button>';
+  if(S.me==ADMIN)h+='<button class="row" data-sup="1"><span>إدارة المشرفين ('+S.sups.length+'/3)</span><span>‹</span></button>';
+  h+=sec("بانتظار الاعتماد",pd.length)+(pd.map(card).join("")||'<div class="empty">لا توجد تعميدات بانتظار الاعتماد.</div>');
+  h+=sec("النزاعات",dis.length)+(dis.map(card).join("")||'<div class="empty">لا توجد نزاعات مفتوحة.</div>');
+  var vs=Object.keys(S.users).filter(function(p){var v=S.users[p].ver;return v&&v.st=="pending"});
+  h+=sec("طلبات التوثيق",vs.length);
+  vs.forEach(function(p){var v=S.users[p].ver;h+='<div class="ad"><div class="n">'+esc(v.n)+' · '+p+'</div><div class="ds">هوية/إقامة: '+esc(v.id)+(v.c?' · '+esc(v.c):'')+'</div>'+(v.t?'<div class="ds">'+esc(v.t)+'</div>':'')+'<div class="f"><span></span><span><button class="btn" data-vo="'+p+'">توثيق</button> <button class="btn bad" data-vn="'+p+'">رفض</button></span></div></div>'});
+  if(!vs.length)h+='<div class="empty">لا توجد طلبات توثيق.</div>';
+  h+=sec("إعلانات للمراجعة",ads.length);
+  ads.forEach(function(a){h+='<div class="ad"><div class="n">'+esc(a.n)+' · '+esc(a.c)+'</div><div class="sv">'+esc(a.s)+'</div><div class="ds">'+esc(a.d)+'</div><div class="f"><span class="pr">'+fmt(a.p)+'</span><span><button class="btn" data-ao="'+a.id+'">نشر</button> <button class="btn bad" data-an="'+a.id+'">رفض</button></span></div></div>'});
+  if(!ads.length)h+='<div class="empty">لا توجد إعلانات للمراجعة.</div>';
+  if(S.tix.length){h+=sec("رسائل الدعم",S.tix.length);S.tix.slice().reverse().forEach(function(t){h+='<div class="deal" style="cursor:default"><div class="m">'+esc(nm(t.ph))+'</div><div>'+esc(t.t)+'</div></div>'})}
+  h+='<p class="note">رقم الإدارة التجريبي: '+ADMIN+'. عند الإرجاع يُرد لطالب الخدمة كل ما دفعه، وعند التحرير يستلم مقدم الخدمة المبلغ كاملاً وتبقى الرسوم والضريبة للمنصة.</p>';
+  $("admin").innerHTML=h;
+  $("admin").onclick=function(e){var t=e.target.closest("[data-d],[data-ao],[data-an],[data-sup],[data-nt],[data-vo],[data-vn],#aout");if(!t)return;
+    if(t.dataset.vo||t.dataset.vn){var vp=t.dataset.vo||t.dataset.vn,vv=S.users[vp]&&S.users[vp].ver;if(vv){vv.st=t.dataset.vo?"ok":"no";notify(vp,t.dataset.vo?"تم توثيق ملفك":"رُفض طلب توثيق ملفك، راجع بياناتك وأعد الإرسال");save();toast(t.dataset.vo?"تم التوثيق":"رُفض الطلب");renderAdmin()}return}
+    if(t.id=="aout"){logout();return}
+    if(t.dataset.sup){supForm();return}
+    if(t.dataset.nt){showNt();return}
+    if(t.dataset.d){adminDeal(t.dataset.d);return}
+    var id=t.dataset.ao||t.dataset.an,a=S.ads.filter(function(x){return x.id==id})[0];
+    if(a){a.st=t.dataset.ao?"ok":"no";notify(a.ph,t.dataset.ao?"نُشر إعلانك: "+a.s:"رُفض إعلانك: "+a.s);save();toast(t.dataset.ao?"نُشر الإعلان":"رُفض الإعلان");renderAdmin()}};
+}
+function renderAdminLegacy(){
+  var dis=S.deals.filter(function(d){return d.s=="disputed"}),fees=0,hold=0;
+  S.deals.forEach(function(d){if(d.s=="released")fees+=feeOf(d.amt).t;if(d.s=="funded"||d.s=="delivered"||d.s=="disputed")hold+=d.amt});
+  var h='<div class="top"><div class="logo">إنجاز للتعميد · الإدارة</div><button class="btn ghost" id="aout">تسجيل خروج</button></div><div class="wallet"><small>إجمالي الرسوم والضريبة المحصّلة</small><div class="bal">'+fmt(fees)+'</div><div class="wrow"><div><small>مبالغ في الوساطة</small><b>'+fmt(hold)+'</b></div><div><small>نزاعات مفتوحة</small><b>'+dis.length.toLocaleString("ar-SA")+'</b></div><div><small>رسائل الدعم</small><b>'+S.tix.length.toLocaleString("ar-SA")+'</b></div></div></div><div class="sec"><h2 style="font-size:18px">النزاعات</h2></div>';
+  dis.forEach(function(d){h+='<div class="deal" style="cursor:default"><div class="r"><span class="t">'+esc(d.title)+'</span><span class="chip bd">نزاع</span></div><div class="m">طالب الخدمة: '+esc(nm(d.rq))+'<br>مقدم الخدمة: '+esc(nm(d.pv))+'<br>المبلغ: '+fmt(d.amt)+'</div>'+(d.desc?'<div class="m">'+esc(d.desc)+'</div>':'')+'<div class="acts"><button class="btn" data-a="release" data-id="'+d.id+'">تحرير لمقدم الخدمة</button><button class="btn ghost" data-a="refund" data-id="'+d.id+'">إرجاع لطالب الخدمة</button></div></div>'});
+  if(!dis.length)h+='<div class="empty">لا توجد نزاعات مفتوحة.</div>';
+  if(S.tix.length){h+='<div class="sec"><h2 style="font-size:18px">رسائل الدعم</h2></div>';S.tix.slice().reverse().forEach(function(t){h+='<div class="deal" style="cursor:default"><div class="m">'+esc(nm(t.ph))+'</div><div>'+esc(t.t)+'</div></div>'})}
+  h+='<p class="note">رقم الإدارة التجريبي: '+ADMIN+'. عند الإرجاع يُرد لطالب الخدمة كل ما دفعه شاملاً الرسوم، وعند التحرير يستلم مقدم الخدمة المبلغ كاملاً وتبقى الرسوم والضريبة للمنصة.</p>';
+  $("admin").innerHTML=h;
+  $("aout").onclick=logout;
+  Array.prototype.forEach.call($("admin").querySelectorAll("[data-a]"),function(b){b.onclick=function(){var d=S.deals.filter(function(x){return x.id==b.dataset.id})[0];if(d)act(d,b.dataset.a)}});
+}
+$("sheet").onclick=function(e){if(e.target==this)close()};
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button[data-t]"),function(b){b.onclick=function(){tab=b.dataset.t;if(tab=="user")sub="menu";render()}});
+try{var m={name:"إنجاز للتعميد",short_name:"إنجاز",lang:"ar",dir:"rtl",display:"standalone",background_color:"#12304a",theme_color:"#12304a",start_url:"."};
+var l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));document.head.appendChild(l)}catch(e){}
+/* اللغة: عربي / English */
+var LANG='ar';try{LANG=localStorage.getItem('waseet-lang')||'ar'}catch(e){}
+(function(){var a=Number.prototype.toLocaleString,b=Date.prototype.toLocaleString,c=Date.prototype.toLocaleDateString;function L(l){return LANG=='en'&&l=='ar-SA'?'en-GB':l}
+Number.prototype.toLocaleString=function(l,o){return a.call(this,L(l),o)};
+Date.prototype.toLocaleString=function(l,o){return b.call(this,L(l),o)};
+Date.prototype.toLocaleDateString=function(l,o){return c.call(this,L(l),o)}})();
+var D0={
+'إنجاز للتعميد':'Injaz Escrow','إنجاز':'Injaz','الكل':'All','تصميم':'Design','برمجة':'Development','تصوير':'Photography','ترجمة':'Translation','صيانة':'Maintenance','تسويق':'Marketing','تعقيب':'Gov. follow-up','أخرى':'Other','جديد':'New','موثّق':'Verified','غير موثّق':'Not verified','قيد المراجعة':'Under review','مرفوض':'Rejected','منشور':'Published','بحث':'Search','الإعلانات':'Listings','المستخدم':'Account','رجوع':'Back','إغلاق':'Close','إلغاء':'Cancel','حفظ':'Save','إرسال':'Send','شحن':'Top up','نشر':'Publish','رفض':'Reject','توثيق':'Verify','أنا':'Me','الإدارة':'Admin','مشرف':'Moderator','الاسم':'Name','الحالة':'Status','الرمز':'Code','الرقم':'Number','واتساب':'WhatsApp','اسمك':'Your name','التصنيف':'Category','رسالتك':'Your message','طالب الخدمة':'Requester','مقدم الخدمة':'Provider','نزاع':'Dispute','ملغي':'Cancelled','‹':'›',
+'سارة العتيبي':'Sara Al-Otaibi','فهد القحطاني':'Fahad Al-Qahtani','نورة الدوسري':'Noura Al-Dosari','محمد الزهراني':'Mohammed Al-Zahrani','خالد الشمري':'Khaled Al-Shammari','ريم الحربي':'Reem Al-Harbi','عبدالله المطيري':'Abdullah Al-Mutairi','ماجد السبيعي':'Majed Al-Subaie','شعوان الأنصاري':'Shuwan Al-Ansari',
+'تصميم شعارات وهوية بصرية':'Logo and visual identity design','شعار وألوان وخطوط وملف جاهز للطباعة، مع تعديلين مجانيين.':'Logo, colors, fonts and a print-ready file, with two free revisions.',
+'تطوير مواقع ومتاجر إلكترونية':'Website and online store development','موقع متجاوب مع لوحة تحكم وربط بوابة دفع.':'Responsive website with a dashboard and payment gateway integration.',
+'تصوير منتجات ومناسبات':'Product and event photography','جلسة تصوير احترافية مع تعديل الصور وتسليمها خلال 3 أيام.':'Professional photo session with editing, delivered within 3 days.',
+'ترجمة عربي وإنجليزي':'Arabic-English translation','ترجمة دقيقة للمستندات والعقود مع مراجعة لغوية.':'Accurate translation of documents and contracts with language review.',
+'صيانة وتركيب مكيفات':'AC maintenance and installation','فحص وتنظيف وتعبئة غاز وتركيب، مع ضمان على العمل.':'Inspection, cleaning, gas refill and installation, with a work warranty.',
+'كتابة محتوى وإدارة حسابات':'Content writing and account management','خطة محتوى شهرية وتصاميم ونشر على منصات التواصل.':'Monthly content plan, designs and posting on social media.',
+'تعقيب معاملات حكومية':'Government paperwork follow-up','متابعة معاملاتك في الجهات الحكومية وتسليمها لك منجزة.':'Following up your paperwork at government agencies and handing it back completed.',
+'تعقيب تراخيص وسجلات تجارية':'Licenses and commercial registrations follow-up','إصدار وتجديد السجلات والتراخيص ومتابعتها حتى الاعتماد.':'Issuing and renewing registrations and licenses, followed through to approval.',
+'اختر مقدم الخدمة، ومبلغك يبقى محفوظاً عند المنصة حتى تستلم العمل.':'Choose a service provider; your money stays safe with the platform until you receive the work.',
+'ابحث عن خدمة أو مقدم خدمة':'Search for a service or provider','لا توجد نتائج مطابقة لبحثك.':'No results match your search.','اطلب الخدمة':'Request service','الإعلانات في هذه النسخة تجريبية.':'Listings in this version are for demo.',
+'تسجيل الدخول':'Log in','أدخل رقم جوالك وسنرسل لك رمز تحقق.':'Enter your mobile number and we will send you a verification code.','رقم الجوال':'Mobile number','إرسال رمز التحقق':'Send verification code','أدخل رقم جوال سعودي صحيح يبدأ بـ 05':'Enter a valid Saudi mobile number starting with 05','رمز التحقق التجريبي:':'Demo verification code:','رمز التحقق':'Verification code','أدخل الرمز المرسل إلى':'Enter the code sent to','الاسم الذي يظهر للطرف الآخر':'The name the other party sees','تأكيد ودخول':'Confirm and log in','تغيير الرقم':'Change number','الرمز غير صحيح':'Incorrect code','اكتب اسمك':'Enter your name','سجّل دخولك لفتح التعميد':'Log in to open an escrow','حسابات الإدارة والمشرفين لا تفتح تعميدات':'Admin and moderator accounts cannot open escrows',
+'رصيد محفظتك':'Your wallet balance','مبالغ في الوساطة':'Amounts held in escrow','تعميدات نشطة':'Active escrows','شحن المحفظة':'Top up wallet','سحب الرصيد':'Withdraw balance','فتح تعميد جديد':'Open a new escrow','الإشعارات':'Notifications','إعلاناتي (نشر إعلان خدمة)':'My listings (post a service listing)','إعلاناتي':'My listings','مراجعة التعميدات السابقة':'Review past escrows','تسجيل خروج':'Log out','تواصل مع الدعم':'Contact support','توثيق الملف (اختياري)':'Verify profile (optional)','توثيق الملف':'Profile verification',
+'نسخة تجريبية: الأرصدة افتراضية. رسوم الوساطة 50 ر.س للتعميدات حتى 1000 ر.س، و5.5% لما فوقها، مع ضريبة حكومية 15% على الرسوم، وتُضاف على طالب الخدمة عند الإيداع.':'Demo version: balances are virtual. The escrow fee is SAR 50 for escrows up to SAR 1000, and 5.5% above that, plus 15% VAT on the fees, added to the requester at deposit.','مسح بيانات التجربة':'Clear demo data','تم مسح بيانات التجربة':'Demo data cleared',
+'التعميدات السابقة':'Past escrows','أنت طالب الخدمة':'You are the requester','أنت مقدم الخدمة':'You are the provider','لا توجد تعميدات بعد. افتح تعميداً جديداً من صفحة المستخدم أو اطلب خدمة من الإعلانات.':'No escrows yet. Open a new escrow from your account page or request a service from the listings.',
+'بانتظار الإيداع':'Awaiting deposit','المبلغ محجوز':'Amount held','بانتظار الاعتماد':'Awaiting approval','تم التحرير':'Released','بانتظار اعتماد الإدارة':'Awaiting admin approval',
+'تواصل مع الدعم':'Contact support','اكتب رسالتك هنا أو تواصل مع شعوان الأنصاري عبر واتساب.':'Write your message here or contact Shuwan Al-Ansari via WhatsApp.','مثال: أحتاج مساعدة في تعميد':'Example: I need help with an escrow','إرسال داخل التطبيق':'Send in app','اكتب رسالتك أولاً':'Write your message first','وصلت رسالتك إلى الدعم':'Your message reached support',
+'نوع الخدمة':'Service type','مثال: تصميم شعار':'Example: logo design','المطلوب من مقدم الخدمة بالتفصيل':'What you need from the provider, in detail','اذكر بالضبط ما تريد تسليمه وشروط قبوله':'State exactly what should be delivered and the acceptance conditions','رقم جوال مقدم الخدمة (سعودي)':'Provider mobile number (Saudi)','مبلغ الخدمة (ر.س)':'Service amount (SAR)','عدد أيام حجز المبلغ':'Number of days to hold the amount','رسوم الوساطة':'Escrow fee','ضريبة حكومية 15%':'Government VAT 15%','المبلغ المطلوب تحويله':'Amount to transfer','مبلغ الخدمة':'Service amount','الشروط والبنود':'Terms and conditions','أوافق على الشروط والبنود':'I agree to the terms and conditions','فتح التعميد':'Escrow opened',
+'يُحجز المبلغ لدى المنصة ولا يُسلَّم لمقدم الخدمة إلا بعد اعتماد طالب الخدمة للتسليم.':'The amount is held by the platform and is not handed to the provider until the requester approves delivery.','رسوم الوساطة والضريبة الحكومية يتحملها طالب الخدمة وتُضاف على المبلغ عند الإيداع.':'The escrow fee and government VAT are paid by the requester and added to the amount at deposit.','مدة حجز المبلغ هي المدة التي حددها طالب الخدمة، وتبدأ من لحظة الإيداع.':'The hold period is the one set by the requester and starts at the moment of deposit.','عند وجود خلاف يُجمَّد المبلغ وتراجع الإدارة التعميد وتقرر التحرير أو الإرجاع.':'If there is a disagreement the amount is frozen and the admin reviews the escrow and decides on release or refund.','عند الإرجاع يُعاد لطالب الخدمة كل ما دفعه، وبعد التحرير لا تُسترد الرسوم.':'On refund the requester gets back everything paid; after release the fees are not refundable.','يلتزم الطرفان بصحة المعلومات المدخلة وبأن الخدمة مشروعة نظاماً.':'Both parties commit to the accuracy of the information entered and that the service is lawful.',
+'اكتب نوع الخدمة':'Enter the service type','اشرح المطلوب بالتفصيل (10 أحرف على الأقل)':'Explain what is needed in detail (at least 10 characters)','أدخل رقم جوال سعودي صحيح لمقدم الخدمة':'Enter a valid Saudi mobile number for the provider','لا يمكن فتح تعميد مع رقمك':'You cannot open an escrow with your own number','أدخل مبلغ الخدمة':'Enter the service amount','أيام الحجز من 1 إلى 90':'Hold days must be from 1 to 90','وافق على الشروط والبنود أولاً':'Accept the terms and conditions first','اكتمل نطاق أرقام الطلبات':'The order number range is full','تم فتح الطلب رقم':'Order opened, no.','، أودع المبلغ لحجزه':' - deposit the amount to hold it',
+'أُودع المبلغ لدى المنصة':'Amount deposited with the platform','سُلّمت الخدمة':'Service delivered','حُرر المبلغ لمقدم الخدمة':'Amount released to the provider','تم فتح نزاع، المنصة تراجع التعميد':'A dispute was opened; the platform is reviewing the escrow','أُلغي التعميد':'Escrow cancelled','إيداع':'Deposit','اعتماد وتحرير المبلغ':'Approve and release amount','فتح نزاع':'Open dispute','تم تسليم الخدمة':'Service delivered','رفض التعميد':'Decline escrow','النزاع عند الإدارة، وستقرر لمن يذهب المبلغ.':'The dispute is with the admin, who will decide who receives the amount.',
+'رقم الطلب':'Order number','إجمالي ما يدفعه طالب الخدمة':'Total paid by the requester','يستلم مقدم الخدمة':'Provider receives','مدة حجز المبلغ':'Amount hold period','ينتهي الحجز في':'Hold ends on','المدفوع من طالب الخدمة':'Paid by requester','مجموعة الطلب':'Order group','الأعضاء: طالب الخدمة، المشرفون الثلاثة':'Members: requester, the three moderators','، مقدم الخدمة':', provider','اكتب رسالة':'Write a message',
+'أُنشئت مجموعة الطلب':'Group created for order',': طالب الخدمة مع 3 مشرفين. يُضاف مقدم الخدمة بعد التحويل واعتماد الإدارة.':': the requester with 3 moderators. The provider is added after the transfer and admin approval.',
+'أودع طالب الخدمة المبلغ وبانتظار اعتماد الإدارة':'The requester deposited the amount; awaiting admin approval','اعتمدت الإدارة الإيداع وأُضيف مقدم الخدمة إلى المجموعة':'The admin approved the deposit and the provider was added to the group','أعلن مقدم الخدمة تسليم الخدمة':'The provider announced delivery of the service','أُعيد المبلغ لطالب الخدمة':'The amount was refunded to the requester','فُتح نزاع وجُمّد المبلغ':'A dispute was opened and the amount frozen','انتهت مدة حجز المبلغ، وحُوّل التعميد إلى الإدارة':'The hold period ended and the escrow was referred to the admin',
+'حُجز المبلغ عند المنصة':'Amount held with the platform','أُبلغ طالب الخدمة بالتسليم':'The requester was notified of delivery','تم الاعتماد وأُضيف مقدم الخدمة':'Approved and the provider was added','رصيدك لا يكفي، المطلوب':'Insufficient balance, required:',
+'أودع طالب الخدمة المبلغ وبانتظار اعتمادك':'The requester deposited the amount, awaiting your approval','اعتُمد الإيداع وأُضيف مقدم الخدمة':'Deposit approved and the provider was added','سلّم مقدم الخدمة، راجع واعتمد':'The provider delivered; review and approve','أُعيد المبلغ إليك':'The amount was refunded to you','فُتح نزاع على الطلب':'A dispute was opened on the order','انتهت مدة الحجز وحُوّل الطلب إلى الإدارة':'The hold period ended and the order was referred to the admin','رسالة جديدة في مجموعة الطلب':'New message in order group','طلب جديد رقم':'New order no.','إعلان جديد بانتظار المراجعة':'New listing awaiting review','نُشر إعلانك:':'Your listing was published:','رُفض إعلانك:':'Your listing was rejected:','قيّمك طالب الخدمة':'The requester rated you','طلب توثيق جديد من':'New verification request from','تم توثيق ملفك':'Your profile was verified','رُفض طلب توثيق ملفك، راجع بياناتك وأعد الإرسال':'Your verification request was rejected; review your details and resubmit','لا توجد إشعارات.':'No notifications.',
+'إعلان جديد':'New listing','التصنيف':'Category','عنوان الخدمة':'Service title','مثال: تصميم شعارات وهوية':'Example: logo and identity design','وصف الخدمة':'Service description','السعر يبدأ من (ر.س)':'Price starts from (SAR)','إرسال للمراجعة':'Submit for review','لم تنشر إعلاناً بعد. يظهر إعلانك في الصفحة الرئيسية بعد مراجعة الإدارة.':'You have not posted a listing yet. Your listing appears on the home page after admin review.','اكتب عنوان الخدمة':'Enter the service title','اكتب وصفاً لا يقل عن 10 أحرف':'Write a description of at least 10 characters','أدخل السعر':'Enter the price','أُرسل إعلانك لمراجعة الإدارة':'Your listing was sent for admin review',
+'شحن تجريبي بأرصدة افتراضية (حتى 50,000 ر.س للعملية).':'Demo top-up with virtual balance (up to 50,000 SAR per transaction).','الرصيد المتاح:':'Available balance:','المبلغ (ر.س)':'Amount (SAR)','رقم الآيبان':'IBAN','إرسال طلب السحب':'Submit withdrawal request','أدخل المبلغ':'Enter the amount','الحد الأقصى للشحن 50,000 ر.س':'Maximum top-up is 50,000 SAR','الآيبان يبدأ بـ SA ويتبعه 22 رقماً':'IBAN starts with SA followed by 22 digits','المبلغ أكبر من رصيدك':'Amount exceeds your balance','أُرسل طلب السحب للإدارة':'Withdrawal request sent to the admin','قيّم مقدم الخدمة':'Rate the provider','تقييمك لمقدم الخدمة':'Your rating of the provider','شكراً لتقييمك':'Thanks for your rating',
+'اختياري تماماً ولا يمنعك من استخدام المنصة. بعد اعتماد الإدارة تظهر شارة «موثّق» بجانب اسمك لرفع ثقة الطرف الآخر. بياناتك لا تظهر إلا للإدارة.':'Completely optional and does not stop you from using the platform. After admin approval, a “Verified” badge appears next to your name to build the other party’s trust. Your details are visible only to the admin.','الاسم الكامل كما في الهوية':'Full name as on ID','رقم الهوية الوطنية أو الإقامة':'National ID or Iqama number','المدينة (اختياري)':'City (optional)','نبذة عنك أو عن خدمتك (اختياري)':'About you or your service (optional)','إرسال للتوثيق':'Submit for verification','اكتب الاسم الكامل':'Enter your full name','رقم الهوية أو الإقامة 10 أرقام يبدأ بـ 1 أو 2':'ID or Iqama number is 10 digits starting with 1 or 2','أُرسل طلب التوثيق للمراجعة':'Verification request sent for review',
+'إنجاز للتعميد · الإدارة':'Injaz Escrow · Admin','إجمالي الرسوم والضريبة المحصّلة':'Total fees and tax collected','إدارة المشرفين':'Manage moderators','النزاعات':'Disputes','إعلانات للمراجعة':'Listings to review','طلبات التوثيق':'Verification requests','رسائل الدعم':'Support messages','لا توجد تعميدات بانتظار الاعتماد.':'No escrows awaiting approval.','لا توجد نزاعات مفتوحة.':'No open disputes.','لا توجد إعلانات للمراجعة.':'No listings to review.','لا توجد طلبات توثيق.':'No verification requests.','هوية/إقامة:':'ID/Iqama:','اعتماد الإيداع وإضافة مقدم الخدمة':'Approve deposit and add provider','تحرير لمقدم الخدمة':'Release to provider','إرجاع لطالب الخدمة':'Refund to requester','نُشر الإعلان':'Listing published','رُفض الإعلان':'Listing rejected','تم التوثيق':'Verified','رُفض الطلب':'Request rejected',
+'رقم الإدارة التجريبي:':'Demo admin number:','عند الإرجاع يُرد لطالب الخدمة كل ما دفعه، وعند التحرير يستلم مقدم الخدمة المبلغ كاملاً وتبقى الرسوم والضريبة للمنصة.':'On refund the requester gets back everything paid; on release the provider receives the full amount and the fees and tax stay with the platform.',
+'المشرفون (3 كحد أقصى)':'Moderators (3 maximum)','يدخل المشرف برقم جواله ورمز التحقق، ويشارك في مجموعات الطلبات ويراجعها.':'A moderator logs in with their mobile number and a code, joins order groups and reviews them.','أكمل اسم ورقم جوال سعودي صحيح للمشرف':'Enter a name and a valid Saudi mobile number for moderator','الرقم مكرر أو محجوز:':'Number is duplicated or reserved:','تم حفظ المشرفين':'Moderators saved','تصفح كضيف':'Browse as guest','أنت تتصفح كضيف':'You are browsing as a guest','تستطيع تصفح الإعلانات ورؤية التطبيق، لكن لا يمكنك طلب خدمة أو فتح تعميد أو نشر إعلان.':'You can browse the listings and look around the app, but you cannot request a service, open an escrow or post a listing.','طلب خدمة من الإعلانات':'Request a service from listings','نشر إعلان خدمة':'Post a service listing','للأعضاء فقط':'Members only','كيف تعمل المنصة؟':'How does the platform work?','تختار مقدم خدمة أو تفتح ملف تعميد.':'You choose a provider or open an escrow file.','تفتح تعميداً وتودع المبلغ فيُحجز عند المنصة.':'You open an escrow and deposit the amount; it is held by the platform.','بعد الاعتماد والإنجاز يُحرر المبلغ إلى مقدم الخدمة، أو يعود إلى طالب الخدمة في حال عدم الإنجاز.':'After approval and completion the amount is released to the provider, or returned to the requester if the work is not completed.','تسجيل الدخول أو إنشاء حساب':'Log in or create an account','العودة لتصفح الإعلانات':'Back to browsing listings','وضع الضيف':'Guest mode','الضيف لا يستطيع طلب الخدمة، سجّل دخولك أولاً':'Guests cannot request services; log in first'
+};
+var D={},PK=[];
+function norm(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'')}
+Object.keys(D0).forEach(function(k){var n=norm(k);D[n]=D0[k];if(n.length>=10)PK.push(n)});
+PK.sort(function(a,b){return b.length-a.length});
+var RX=[[/^طلب (?=\d)/,'Order '],[/في الطلب (?=\d)/,'on order '],[/(^|\s)الطلب (?=\d)/,'$1Order '],[/^إيداع (?=\d)/,'Deposit '],[/(\d+) أيام/g,'$1 days'],[/(\d) من 5/g,'$1 out of 5'],[/^المشرف (?=\d)/,'Moderator '],[/^الإشعارات/,'Notifications'],[/^طلب سحب/,'Withdrawal request'],[/^يبدأ من /,'Starts from '],[/^تم شحن /,'Topped up '],[/ر\.س/g,'SAR']];
+function trp(p){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(p),n=norm(m[2]);if(!n||!/[\u0600-\u06FF]/.test(n))return p;
+  if(Object.prototype.hasOwnProperty.call(D,n))return m[1]+D[n]+m[3];
+  var o=n;PK.forEach(function(k){if(o.indexOf(k)>-1)o=o.split(k).join(D[k])});
+  RX.forEach(function(r){o=o.replace(r[0],r[1])});
+  if(o==n)return p;return m[1]+o.replace(/،\s*/g,', ').replace(/؟/g,'?')+m[3]}
+function tx(t){return t.split(' · ').map(trp).join(' · ')}
+function tn(n){var p=n.parentNode;if(!p)return;var pn=p.nodeName;if(pn=='SCRIPT'||pn=='STYLE'||pn=='TEXTAREA')return;
+  if(n.__o==null)n.__o=n.nodeValue;
+  if(pn=='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',n.__o.trim());
+  var r=tx(n.__o);if(r!==n.nodeValue)n.nodeValue=r}
+function trNode(root){
+  if(root.nodeType==3){tn(root);return}
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[],n;while((n=w.nextNode()))a.push(n);a.forEach(tn);
+  if(!root.querySelectorAll)return;
+  Array.prototype.forEach.call(root.querySelectorAll('[placeholder],[aria-label],datalist option[value]'),function(e){['placeholder','aria-label','value'].forEach(function(at){var v=e.getAttribute(at);if(v&&at!='value'||v&&e.nodeName=='OPTION'){var t=tx(v);if(t!==v)e.setAttribute(at,t)}})});
+  Array.prototype.forEach.call(root.querySelectorAll('.av'),function(e){var nn=e.parentNode.querySelector('.n');if(nn&&e.firstChild)e.firstChild.nodeValue=(nn.textContent.trim()[0]||'?')})}
+function restoreAll(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(n.__o!=null)n.nodeValue=n.__o}}
+function setLang(l){LANG=l;try{localStorage.setItem('waseet-lang',l)}catch(e){}
+  var h=document.documentElement;h.lang=l;h.dir=l=='en'?'ltr':'rtl';
+  document.title=l=='en'?'Injaz Escrow - Secure Financial Intermediation':'إنجاز للتعميد - وساطة مالية آمنة';
+  close();restoreAll();$('lgl').textContent=l=='en'?'عربي':'EN';render();if(l=='en')trNode(document.body)}
+new MutationObserver(function(ms){if(LANG!='en')return;ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType==3||n.nodeType==1)trNode(n)})})}).observe(document.body,{childList:true,subtree:true});
+$('t3').onclick=function(){setLang(LANG=='en'?'ar':'en')};
+if(LANG=='en')setLang('en');else render();
+</script>
+</body>
+</html>

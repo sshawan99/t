@@ -1,0 +1,6 @@
+{
+  "name": "إنجاز للتعميد | Injaz Escrow",
+  "description": "منصة وساطة مالية آمنة (تعميد وإسكرو) لحفظ حقوق طالب الخدمة ومقدم الخدمة حتى اعتماد التسليم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
