@@ -3,10 +3,11 @@ import { BranchRole, Deal, FeeBreakdown, Moderator, UserAccount } from '../types
 export const STORAGE_KEY = 'waseet-v3';
 export const ADMIN_PHONE = '0501993486';
 export const ADMIN_EMAIL = 'smmacraft@gmail.com';
-export const SUPPORT_PHONE_DISPLAY = '0501993486';
-export const SUPPORT_WHATSAPP_INTL = '966501993486';
-export const PLATFORM_NAME_AR = 'إنجاز للتعميد';
-export const PLATFORM_NAME_EN = 'Injaz Escrow';
+export const DEFAULT_MODERATOR_PHONE = '0565027654';
+export const SUPPORT_PHONE_DISPLAY = '0565027654';
+export const SUPPORT_WHATSAPP_INTL = '966565027654';
+export const PLATFORM_NAME_AR = 'الذهبي للوساطة المالية';
+export const PLATFORM_NAME_EN = 'Al-Thahabi Escrow';
 export const DAY_MS = 86_400_000;
 
 export const CATEGORIES = [
@@ -32,7 +33,7 @@ export function normalizeDigits(input: string): string {
 }
 
 export function normalizePhone(raw: string): string | null {
-  let clean = normalizeDigits(raw);
+  let clean = normalizeDigits(raw).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\-().]/g, '');
   if (clean.startsWith('+966')) clean = '0' + clean.slice(4);
   else if (clean.startsWith('00966')) clean = '0' + clean.slice(5);
   else if (clean.startsWith('966') && clean.length === 12) clean = '0' + clean.slice(3);
@@ -51,7 +52,7 @@ export function normalizeIban(raw: string): string | null {
 
 export function feeOf(amount: number): FeeBreakdown {
   const safeAmount = Math.max(0, Number.isFinite(amount) ? amount : 0);
-  const f = safeAmount <= 1000 ? 50 : +(safeAmount * 0.055).toFixed(2);
+  const f = safeAmount <= 1000 ? 35 : +(safeAmount * 0.04).toFixed(2);
   const v = +(f * 0.15).toFixed(2);
   const t = +(f + v).toFixed(2);
   return { f, v, t };

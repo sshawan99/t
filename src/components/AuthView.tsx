@@ -4,20 +4,35 @@ import {
   ArrowRight,
   KeyRound,
   Mail,
+  MessageCircle,
   Phone,
+  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
 import { Lang } from '../types/escrow';
 import { tr } from '../i18n/translations';
-import { normalizeDigits, normalizePhone } from '../utils/escrowLogic';
+import {
+  normalizeDigits,
+  normalizePhone,
+  SUPPORT_PHONE_DISPLAY,
+  SUPPORT_WHATSAPP_INTL,
+} from '../utils/escrowLogic';
 
 interface AuthViewProps {
   lang: Lang;
   adminBusy: boolean;
   adminError: string | null;
   onClearAdminError: () => void;
-  onNotify: (msg: string, tone?: 'info' | 'success' | 'warning' | 'error', otp?: string) => void;
-  onPhoneLogin: (phone: string, name: string) => { ok: boolean; error?: string };
+  onNotify: (msg: string, tone?: 'info' | 'success' | 'warning' | 'error') => void;
+  onRequestOtp: (phone: string, name: string) => { ok: boolean; error?: string; cleanPhone?: string };
+  onVerifyOtp: (phone: string, code: string, name: string) => { ok: boolean; error?: string };
+  onRequestModeratorOtp: (phone: string) => {
+    ok: boolean;
+    error?: string;
+    cleanPhone?: string;
+    modName?: string;
+  };
+  onVerifyModeratorOtp: (phone: string, code: string) => { ok: boolean; error?: string };
   onAdminGoogleLogin: () => Promise<void>;
   onAdminEmailLogin: (email: string, password: string) => Promise<void>;
   onBrowseGuest: () => void;
@@ -28,21 +43,33 @@ export function AuthView({
   adminBusy,
   adminError,
   onClearAdminError,
-  onNotify,
-  onPhoneLogin,
+  onNotify: _onNotify,
+  onRequestOtp,
+  onVerifyOtp,
+  onRequestModeratorOtp,
+  onVerifyModeratorOtp,
   onAdminGoogleLogin,
   onAdminEmailLogin,
   onBrowseGuest,
 }: AuthViewProps) {
-  const [authMode, setAuthMode] = useState<'member' | 'admin'>('member');
+  const [authMode, setAuthMode] = useState<'member' | 'staff'>('member');
+  const [staffMode, setStaffMode] = useState<'admin' | 'mod'>('admin');
 
-  // Member / Moderator phone OTP state
+  // Member phone OTP state (code visible only in Admin Dashboard)
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [requestedPhone, setRequestedPhone] = useState('');
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
-  const [expectedOtp, setExpectedOtp] = useState('');
   const [otpInput, setOtpInput] = useState('');
   const [phoneError, setPhoneError] = useState<string | null>(null);
+
+  // Moderator phone OTP state (code visible only in Admin Dashboard)
+  const [modPhone, setModPhone] = useState('');
+  const [modRequestedPhone, setModRequestedPhone] = useState('');
+  const [modName, setModName] = useState('');
+  const [modStep, setModStep] = useState<'phone' | 'otp'>('phone');
+  const [modOtpInput, setModOtpInput] = useState('');
+  const [modError, setModError] = useState<string | null>(null);
 
   // Admin email/password state
   const [adminEmail, setAdminEmail] = useState('');
@@ -51,39 +78,61 @@ export function AuthView({
   const handleSendOtp = (e: FormEvent) => {
     e.preventDefault();
     setPhoneError(null);
-    const cleanPhone = normalizePhone(phone);
-    if (!cleanPhone) {
+    const res = onRequestOtp(phone, name);
+    if (!res.ok || !res.cleanPhone) {
       setPhoneError(
-        lang === 'ar'
-          ? 'أدخل رقم جوال سعودي صحيح يبدأ بـ 05 (10 أرقام).'
-          : 'Enter a valid Saudi mobile number starting with 05.',
+        res.error ||
+          (lang === 'ar'
+            ? 'أدخل رقم جوال سعودي صحيح يبدأ بـ 05 (10 أرقام).'
+            : 'Enter a valid Saudi mobile number starting with 05.'),
       );
       return;
     }
-    const generated = String(Math.floor(1000 + Math.random() * 9000));
-    setExpectedOtp(generated);
+    setRequestedPhone(res.cleanPhone);
     setOtpInput('');
     setStep('otp');
-    onNotify(
-      lang === 'ar'
-        ? `رمز التحقق التجريبي للرقم ${cleanPhone}:`
-        : `Demo OTP for ${cleanPhone}:`,
-      'info',
-      generated,
-    );
   };
 
   const handleVerifyOtp = (e: FormEvent) => {
     e.preventDefault();
     setPhoneError(null);
     const cleanCode = normalizeDigits(otpInput);
-    if (cleanCode !== expectedOtp) {
-      setPhoneError(lang === 'ar' ? 'رمز التحقق غير صحيح، حاول مجدداً.' : 'Invalid OTP code.');
+    const res = onVerifyOtp(requestedPhone || phone, cleanCode, name);
+    if (!res.ok) {
+      setPhoneError(
+        res.error || (lang === 'ar' ? 'رمز التحقق غير صحيح، حاول مجدداً.' : 'Invalid OTP code.'),
+      );
+    }
+  };
+
+  const handleSendModOtp = (e: FormEvent) => {
+    e.preventDefault();
+    setModError(null);
+    const res = onRequestModeratorOtp(modPhone);
+    if (!res.ok || !res.cleanPhone) {
+      setModError(
+        res.error ||
+          (lang === 'ar'
+            ? 'أدخل رقم جوال مشرف مسجل لدى الإدارة.'
+            : 'Enter a registered moderator mobile number.'),
+      );
       return;
     }
-    const res = onPhoneLogin(phone, name);
+    setModRequestedPhone(res.cleanPhone);
+    setModName(res.modName || '');
+    setModOtpInput('');
+    setModStep('otp');
+  };
+
+  const handleVerifyModOtp = (e: FormEvent) => {
+    e.preventDefault();
+    setModError(null);
+    const cleanCode = normalizeDigits(modOtpInput);
+    const res = onVerifyModeratorOtp(modRequestedPhone || modPhone, cleanCode);
     if (!res.ok) {
-      setPhoneError(res.error || 'تعذر تسجيل الدخول');
+      setModError(
+        res.error || (lang === 'ar' ? 'رمز التحقق غير صحيح، حاول مجدداً.' : 'Invalid OTP code.'),
+      );
     }
   };
 
@@ -98,18 +147,26 @@ export function AuthView({
       <div className="motion-modal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {authMode === 'admin'
-              ? tr('تسجيل دخول الإدارة بالبريد الإلكتروني', lang)
-              : tr('إنجاز للتعميد', lang)}
+            {authMode === 'staff'
+              ? staffMode === 'admin'
+                ? tr('تسجيل دخول الإدارة بالبريد الإلكتروني', lang)
+                : tr('تسجيل دخول المشرفين برقم الجوال', lang)
+              : lang === 'ar'
+                ? 'الذهبي للوساطة المالية'
+                : 'Al-Thahabi Escrow'}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            {authMode === 'admin'
-              ? lang === 'ar'
-                ? 'دخول خاص بالإدارة المعتمدة للتحكم الكامل بالمنصة وإدارة المشرفين.'
-                : 'Authorized administrator access for full platform and moderator governance.'
+            {authMode === 'staff'
+              ? staffMode === 'admin'
+                ? lang === 'ar'
+                  ? 'دخول خاص بالإدارة المعتمدة للتحكم الكامل بالمنصة وإدارة المشرفين.'
+                  : 'Authorized administrator access for full platform and moderator governance.'
+                : lang === 'ar'
+                  ? 'يدخل كل مشرف برقمه المسجل بعد الحصول على رمز التحقق (OTP) من الإدارة.'
+                  : 'Each moderator signs in with their registered phone after receiving an OTP from Admin.'
               : lang === 'ar'
-                ? 'سجّل دخولك برقم الجوال للدخول إلى فرعك (طالب/مقدم خدمة أو فرع المشرفين).'
-                : 'Sign in with your mobile number to enter your member or moderator branch.'}
+                ? 'سجّل دخولك برقم الجوال كطالب أو مقدم خدمة بعد الحصول على رمز التحقق من الإدارة.'
+                : 'Sign in with your mobile number after obtaining an OTP code from Admin.'}
           </p>
         </div>
 
@@ -125,6 +182,7 @@ export function AuthView({
             aria-selected={authMode === 'member'}
             onClick={() => {
               setAuthMode('member');
+              setModError(null);
               onClearAdminError();
             }}
             className={`min-h-[44px] px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap ${
@@ -138,18 +196,18 @@ export function AuthView({
           <button
             type="button"
             role="tab"
-            aria-selected={authMode === 'admin'}
+            aria-selected={authMode === 'staff'}
             onClick={() => {
-              setAuthMode('admin');
+              setAuthMode('staff');
               setPhoneError(null);
             }}
             className={`min-h-[44px] px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap ${
-              authMode === 'admin'
+              authMode === 'staff'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            {tr('دخول الإدارة', lang)}
+            {tr('الإدارة والمشرفين', lang)}
           </button>
         </div>
 
@@ -171,7 +229,7 @@ export function AuthView({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={lang === 'ar' ? 'مثال: عبدالرحمن الحربي' : 'e.g. Abdulrahman'}
-                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e]"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
                   />
                 </div>
               </div>
@@ -192,7 +250,7 @@ export function AuthView({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="05XXXXXXXX"
-                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e]"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
                   />
                 </div>
               </div>
@@ -205,13 +263,44 @@ export function AuthView({
 
               <button
                 type="submit"
-                className="motion-press w-full min-h-[46px] rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-sm font-semibold hover:bg-[#0d2438] dark:hover:bg-sky-500 transition-colors"
+                className="motion-press w-full min-h-[46px] rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-sm font-semibold hover:bg-[#634408] dark:hover:bg-[#e2b346] transition-colors"
               >
                 {tr('إرسال رمز التحقق', lang)}
               </button>
             </form>
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
+              <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 space-y-2 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                <div className="flex items-center gap-1.5 font-semibold">
+                  <ShieldCheck className="w-4 h-4 shrink-0 text-[#94680d] dark:text-[#f0cc6e]" />
+                  <span>
+                    {lang === 'ar'
+                      ? 'تم إرسال رمز التحقق للإدارة فقط'
+                      : 'OTP code sent to Admin only'}
+                  </span>
+                </div>
+                <p className="opacity-90">
+                  {lang === 'ar'
+                    ? `يظهر رمز الدخول للرقم ${requestedPhone || normalizePhone(phone) || phone} في لوحة الإدارة فقط. يُرجى التواصل مع الإدارة على ${SUPPORT_PHONE_DISPLAY} لاستلام الرمز.`
+                    : `The verification code for ${requestedPhone || normalizePhone(phone) || phone} is visible only in the Admin Console. Please contact Admin at ${SUPPORT_PHONE_DISPLAY} to receive it.`}
+                </p>
+                <a
+                  href={`https://wa.me/${SUPPORT_WHATSAPP_INTL}?text=${encodeURIComponent(
+                    lang === 'ar'
+                      ? `السلام عليكم، أرغب باستلام رمز التحقق (OTP) للدخول إلى منصة الذهبي للوساطة المالية برقم: ${requestedPhone || phone}`
+                      : `Hello, I requested an OTP code to sign in to Al-Thahabi Escrow with phone: ${requestedPhone || phone}`,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 dark:text-emerald-300 hover:underline pt-0.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>
+                    {lang === 'ar' ? 'طلب الرمز من الإدارة عبر واتساب' : 'Request code via WhatsApp'}
+                  </span>
+                </a>
+              </div>
+
               <div className="space-y-1.5">
                 <label
                   htmlFor="auth-otp"
@@ -229,8 +318,8 @@ export function AuthView({
                     maxLength={4}
                     value={otpInput}
                     onChange={(e) => setOtpInput(e.target.value)}
-                    placeholder="1234"
-                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-center text-lg tracking-[0.4em] font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e]"
+                    placeholder="••••"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-center text-lg tracking-[0.4em] font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
                   />
                 </div>
               </div>
@@ -254,7 +343,7 @@ export function AuthView({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 min-h-[46px] rounded-xl bg-[#0f766e] text-white text-sm font-semibold hover:opacity-95 transition-opacity"
+                  className="flex-1 min-h-[46px] rounded-xl bg-[#94680d] hover:bg-[#7c560b] dark:bg-[#d4a235] dark:hover:bg-[#e2b346] text-white dark:text-stone-950 text-sm font-semibold transition-colors"
                 >
                   {tr('تحقق ودخول', lang)}
                 </button>
@@ -263,76 +352,229 @@ export function AuthView({
           )
         ) : (
           <div className="space-y-4">
-            <button
-              type="button"
-              disabled={adminBusy}
-              onClick={onAdminGoogleLogin}
-              className="motion-press w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-sm font-semibold hover:bg-[#0d2438] dark:hover:bg-sky-500 disabled:opacity-60 transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              <span>{tr('الدخول بحساب Google الإداري', lang)}</span>
-            </button>
-
-            <div className="flex items-center gap-3 text-xs text-slate-400">
-              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-              <span>{tr('أو بالبريد الإلكتروني وكلمة المرور', lang)}</span>
-              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            {/* Staff sub-mode switcher: Admin vs Moderator OTP */}
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
+              <button
+                type="button"
+                onClick={() => {
+                  setStaffMode('admin');
+                  setModError(null);
+                }}
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                  staffMode === 'admin'
+                    ? 'bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {lang === 'ar' ? 'الإدارة الرئيسية' : 'Admin'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStaffMode('mod');
+                  onClearAdminError();
+                }}
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                  staffMode === 'mod'
+                    ? 'bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {tr('دخول المشرفين (OTP)', lang)}
+              </button>
             </div>
 
-            <form onSubmit={handleAdminSubmit} className="space-y-3.5" noValidate>
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="admin-email-input"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            {staffMode === 'admin' ? (
+              <div className="space-y-4">
+                <button
+                  type="button"
+                  disabled={adminBusy}
+                  onClick={onAdminGoogleLogin}
+                  className="motion-press w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-sm font-semibold hover:bg-[#634408] dark:hover:bg-[#e2b346] disabled:opacity-60 transition-colors"
                 >
-                  {tr('البريد الإلكتروني', lang)}
-                </label>
-                <input
-                  id="admin-email-input"
-                  type="email"
-                  dir="ltr"
-                  value={adminEmail}
-                  onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="admin@domain.com"
-                  className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e]"
-                />
+                  <Mail className="w-4 h-4" />
+                  <span>{tr('الدخول بحساب Google الإداري', lang)}</span>
+                </button>
+
+                <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                  <span>{tr('أو بالبريد الإلكتروني وكلمة المرور', lang)}</span>
+                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                </div>
+
+                <form onSubmit={handleAdminSubmit} className="space-y-3.5" noValidate>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="admin-email-input"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      {tr('البريد الإلكتروني', lang)}
+                    </label>
+                    <input
+                      id="admin-email-input"
+                      type="email"
+                      dir="ltr"
+                      value={adminEmail}
+                      onChange={(e) => setAdminEmail(e.target.value)}
+                      placeholder="admin@domain.com"
+                      className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="admin-password-input"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      {tr('كلمة المرور', lang)}
+                    </label>
+                    <input
+                      id="admin-password-input"
+                      type="password"
+                      dir="ltr"
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
+                    />
+                  </div>
+
+                  {adminError && (
+                    <p
+                      role="alert"
+                      className="rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed"
+                    >
+                      {adminError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={adminBusy}
+                    className="w-full min-h-[46px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-60 transition-colors"
+                  >
+                    {tr('تسجيل دخول الإدارة', lang)}
+                  </button>
+                </form>
               </div>
+            ) : modStep === 'phone' ? (
+              <form onSubmit={handleSendModOtp} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="mod-auth-phone"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    {lang === 'ar' ? 'رقم جوال المشرف المسجل' : 'Registered Moderator Mobile'}
+                  </label>
+                  <div className="relative">
+                    <Phone className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
+                    <input
+                      id="mod-auth-phone"
+                      type="tel"
+                      dir="ltr"
+                      value={modPhone}
+                      onChange={(e) => setModPhone(e.target.value)}
+                      placeholder="05XXXXXXXX"
+                      className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
+                    />
+                  </div>
+                </div>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="admin-password-input"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                {modError && (
+                  <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                    {modError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="motion-press w-full min-h-[46px] rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-sm font-semibold hover:bg-[#634408] dark:hover:bg-[#e2b346] transition-colors"
                 >
-                  {tr('كلمة المرور', lang)}
-                </label>
-                <input
-                  id="admin-password-input"
-                  type="password"
-                  dir="ltr"
-                  value={adminPassword}
-                  onChange={(e) => setAdminPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e]"
-                />
-              </div>
+                  {lang === 'ar' ? 'طلب رمز التحقق للمشرف' : 'Request Moderator OTP'}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleVerifyModOtp} className="space-y-4">
+                <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 space-y-2 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-[#94680d] dark:text-[#f0cc6e]" />
+                    <span>
+                      {lang === 'ar'
+                        ? 'تم إرسال رمز دخول المشرف للإدارة فقط'
+                        : 'Moderator OTP sent to Admin only'}
+                    </span>
+                  </div>
+                  <p className="opacity-90">
+                    {lang === 'ar'
+                      ? `يظهر رمز دخول المشرف${modName ? ` (${modName})` : ''} للرقم ${modRequestedPhone || modPhone} في لوحة الإدارة فقط. يُرجى الحصول عليه من الإدارة لإتمام الدخول.`
+                      : `The OTP code for moderator ${modName || ''} (${modRequestedPhone || modPhone}) is visible only in the Admin Console. Obtain it from Admin to sign in.`}
+                  </p>
+                  <a
+                    href={`https://wa.me/${SUPPORT_WHATSAPP_INTL}?text=${encodeURIComponent(
+                      lang === 'ar'
+                        ? `السلام عليكم، أرغب باستلام رمز التحقق (OTP) للدخول إلى فرع المشرفين برقم: ${modRequestedPhone || modPhone}`
+                        : `Hello, I requested a moderator OTP code to sign in with phone: ${modRequestedPhone || modPhone}`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 dark:text-emerald-300 hover:underline pt-0.5"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>
+                      {lang === 'ar' ? 'طلب الرمز من الإدارة عبر واتساب' : 'Request code via WhatsApp'}
+                    </span>
+                  </a>
+                </div>
 
-              {adminError && (
-                <p
-                  role="alert"
-                  className="rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 px-3 py-2 text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed"
-                >
-                  {adminError}
-                </p>
-              )}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="mod-auth-otp"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    {tr('رمز التحقق (4 أرقام)', lang)}
+                  </label>
+                  <div className="relative">
+                    <KeyRound className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
+                    <input
+                      id="mod-auth-otp"
+                      type="text"
+                      dir="ltr"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={modOtpInput}
+                      onChange={(e) => setModOtpInput(e.target.value)}
+                      placeholder="••••"
+                      className="w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 ps-10 pe-3.5 py-2.5 text-center text-lg tracking-[0.4em] font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f]"
+                    />
+                  </div>
+                </div>
 
-              <button
-                type="submit"
-                disabled={adminBusy}
-                className="w-full min-h-[46px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-60 transition-colors"
-              >
-                {tr('تسجيل دخول الإدارة', lang)}
-              </button>
-            </form>
+                {modError && (
+                  <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                    {modError}
+                  </p>
+                )}
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModStep('phone');
+                      setModError(null);
+                    }}
+                    className="min-h-[46px] px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    {lang === 'ar' ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 min-h-[46px] rounded-xl bg-[#94680d] hover:bg-[#7c560b] dark:bg-[#d4a235] dark:hover:bg-[#e2b346] text-white dark:text-stone-950 text-sm font-semibold transition-colors"
+                  >
+                    {lang === 'ar' ? 'تحقق ودخول فرع المشرفين' : 'Verify & Enter Moderators Branch'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         )}
 
@@ -340,7 +582,7 @@ export function AuthView({
           <button
             type="button"
             onClick={onBrowseGuest}
-            className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#12304a] dark:hover:text-sky-400 underline-offset-4 hover:underline py-1"
+            className="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#7c560b] dark:hover:text-[#f0cc6e] underline-offset-4 hover:underline py-1"
           >
             {tr('تصفح كضيف', lang)}
           </button>

@@ -42,6 +42,7 @@ interface UserDashboardProps {
   onSubmitAd: (input: { cat: string; title: string; desc: string; price: number }) => Promise<{ ok: boolean; error?: string }>;
   onSaveVerification: (nationalId: string, iban: string, bankName: string) => { ok: boolean; error?: string };
   onMarkNotificationsRead: () => void;
+  hasCloudSync?: boolean;
 }
 
 export function UserDashboard({
@@ -62,6 +63,7 @@ export function UserDashboard({
   onSubmitAd,
   onSaveVerification,
   onMarkNotificationsRead,
+  hasCloudSync,
 }: UserDashboardProps) {
   // Publish listing form (Create-Only, no edits)
   const [adCat, setAdCat] = useState<string>('تصميم');
@@ -77,7 +79,9 @@ export function UserDashboard({
   const [bankName, setBankName] = useState(user.bankName || '');
   const [verError, setVerError] = useState<string | null>(null);
 
-  const myDeals = deals.filter((d) => d.req === user.phone || d.prov === user.phone);
+  const myDeals = deals.filter(
+    (d) => d.req === user.phone || (d.prov === user.phone && Boolean(d.providerAddedToGroup)),
+  );
   const myAds = ads.filter((a) => a.phone === user.phone);
   const unreadCount = user.notifications.filter((n) => !n.read).length;
 
@@ -126,7 +130,7 @@ export function UserDashboard({
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-semibold text-[#0f766e] dark:text-teal-400">
+            <span className="font-semibold text-[#8f640d] dark:text-[#e8be5a]">
               {tr('فرع طالب الخدمة ومقدم الخدمة', lang)}
             </span>
             <span aria-hidden="true">·</span>
@@ -158,7 +162,7 @@ export function UserDashboard({
           <button
             type="button"
             onClick={onOpenNewDeal}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0f766e] text-white text-xs sm:text-sm font-semibold hover:opacity-95 inline-flex items-center gap-1.5"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#94680d] hover:bg-[#7c560b] dark:bg-[#d4a235] dark:hover:bg-[#e2b346] text-white dark:text-stone-950 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
           >
             <PlusCircle className="w-4 h-4" />
             <span>{tr('طلب تعميد', lang)}</span>
@@ -182,7 +186,7 @@ export function UserDashboard({
               }}
               className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border inline-flex items-center gap-2 ${
                 active
-                  ? 'bg-[#12304a] dark:bg-sky-600 border-[#12304a] dark:border-sky-600 text-white'
+                  ? 'bg-[#7c560b] dark:bg-[#d4a235] border-[#7c560b] dark:border-[#d4a235] text-white dark:text-stone-950'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
@@ -205,10 +209,17 @@ export function UserDashboard({
                   ? 'لا توجد تعميدات حالياً. يمكنك طلب تعميد جديد لحفظ حقوقك.'
                   : 'No escrow deals yet. Request a new escrow deal to get started.'}
               </p>
+              {!hasCloudSync && (
+                <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed max-w-md mx-auto">
+                  {lang === 'ar'
+                    ? 'إذا أضافتك الإدارة أو أحد العملاء كمقدم خدمة من جهاز آخر، افتح رابط التعميد المرسل لك عبر الواتساب ليظهر التعميد والدردشة داخل حسابك تلقائياً.'
+                    : 'If Admin or a client added you as a provider from another device, open the invite link sent via WhatsApp to see the deal and group chat in your account.'}
+                </p>
+              )}
               <button
                 type="button"
                 onClick={onOpenNewDeal}
-                className="min-h-[42px] px-5 py-2 rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-xs sm:text-sm font-semibold"
+                className="min-h-[42px] px-5 py-2 rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-xs sm:text-sm font-semibold"
               >
                 + {tr('طلب تعميد جديد', lang)}
               </button>
@@ -235,10 +246,39 @@ export function UserDashboard({
                             #{deal.orderNo}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>
-                            {isRequester
-                              ? `${lang === 'ar' ? 'مقدم الخدمة' : 'Provider'}: ${counterpartyName}`
-                              : `${lang === 'ar' ? 'طالب الخدمة' : 'Requester'}: ${counterpartyName}`}
+                          <span className="inline-flex flex-wrap items-center gap-1.5">
+                            {isRequester ? (
+                              <>
+                                <span>{lang === 'ar' ? 'مقدم الخدمة:' : 'Provider:'}</span>
+                                <span dir="ltr" className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                                  {deal.prov || (lang === 'ar' ? 'غير محدد' : 'Not set')}
+                                </span>
+                                <span
+                                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
+                                    deal.providerAddedToGroup && deal.prov
+                                      ? 'border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                                      : 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
+                                  }`}
+                                >
+                                  {deal.providerAddedToGroup && deal.prov
+                                    ? lang === 'ar'
+                                      ? 'مضاف'
+                                      : 'Added'
+                                    : lang === 'ar'
+                                      ? 'لم يضف بعد'
+                                      : 'Not added yet'}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <span>
+                                  {lang === 'ar' ? 'طالب الخدمة:' : 'Requester:'} {counterpartyName}
+                                </span>
+                                <span className="rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 text-[10px] font-semibold">
+                                  {lang === 'ar' ? 'تمت إضافتك كمقدم خدمة' : 'Added as Provider'}
+                                </span>
+                              </>
+                            )}
                           </span>
                           {deadlineText && (
                             <>
@@ -257,7 +297,7 @@ export function UserDashboard({
 
                       <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
                         <DealStatusTag status={deal.status} approved={deal.approved} lang={lang} />
-                        <span className="text-lg font-bold text-[#12304a] dark:text-sky-400 tabular-nums">
+                        <span className="text-lg font-bold text-[#7c560b] dark:text-[#f0cc6e] tabular-nums">
                           {formatMoney(deal.amount, lang)}
                         </span>
                       </div>
@@ -268,7 +308,7 @@ export function UserDashboard({
                         <button
                           type="button"
                           onClick={() => onOpenDepositDeal(deal)}
-                          className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0f766e] text-white text-xs font-semibold hover:opacity-95"
+                          className="min-h-[40px] px-4 py-2 rounded-xl bg-[#94680d] hover:bg-[#7c560b] dark:bg-[#d4a235] dark:hover:bg-[#e2b346] text-white dark:text-stone-950 text-xs font-semibold"
                         >
                           {tr('إيداع المبلغ', lang)}
                         </button>
@@ -311,7 +351,7 @@ export function UserDashboard({
                         className="min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
-                        <span>{tr('المحادثة', lang)}</span>
+                        <span>{tr('دردشة المجموعة', lang)}</span>
                         <span className="tabular-nums opacity-75">({deal.msgs.length})</span>
                       </button>
 
@@ -426,7 +466,7 @@ export function UserDashboard({
             <button
               type="submit"
               disabled={adSubmitting}
-              className="w-full min-h-[44px] rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-sm font-semibold hover:opacity-95 disabled:opacity-60"
+              className="w-full min-h-[44px] rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-sm font-semibold hover:opacity-95 disabled:opacity-60"
             >
               {tr('نشر خدمة', lang)}
             </button>
@@ -523,7 +563,7 @@ export function UserDashboard({
 
             <button
               type="submit"
-              className="w-full min-h-[44px] rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-sm font-semibold"
+              className="w-full min-h-[44px] rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-sm font-semibold"
             >
               {tr('حفظ بيانات التحقق', lang)}
             </button>
@@ -531,7 +571,7 @@ export function UserDashboard({
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#0f766e]" />
+              <Bell className="w-4 h-4 text-[#a3720f] dark:text-[#e8be5a]" />
               <span>{lang === 'ar' ? 'الإشعارات' : 'Notifications'}</span>
             </h2>
             {user.notifications.length === 0 ? (

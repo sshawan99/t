@@ -74,11 +74,11 @@ export function MarketplaceView({
         {/* Subtle breathing ambient background orbs */}
         <div
           aria-hidden="true"
-          className="motion-ambient-orb pointer-events-none absolute -top-24 -end-20 w-72 h-72 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl"
+          className="motion-ambient-orb pointer-events-none absolute -top-24 -end-20 w-72 h-72 rounded-full bg-amber-400/20 dark:bg-amber-500/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="motion-ambient-orb-alt pointer-events-none absolute -bottom-24 -start-16 w-64 h-64 rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-3xl"
+          className="motion-ambient-orb-alt pointer-events-none absolute -bottom-24 -start-16 w-64 h-64 rounded-full bg-yellow-400/20 dark:bg-yellow-500/10 blur-3xl"
         />
 
         <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -88,7 +88,7 @@ export function MarketplaceView({
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
               {lang === 'ar'
-                ? 'منصة وساطة مالية آمنة (تعميد وإسكرو). عند التحرير يستلم مقدم الخدمة المبلغ كاملاً وتُخصم الرسوم والضريبة للمنصة، وعند الإرجاع يُرد لطالب الخدمة المبلغ بعد خصم الرسوم والضريبة للمنصة.'
+                ? 'منصة وساطة مالية آمنة. عند التحرير يستلم مقدم الخدمة المبلغ كاملاً وتُخصم الرسوم والضريبة للمنصة، وعند الإرجاع يُرد لطالب الخدمة المبلغ بعد خصم الرسوم والضريبة للمنصة.'
                 : 'Trusted escrow protection. On release, the provider receives 100% of the service amount; on refund, the requester receives their payment minus platform fee & VAT.'}
             </p>
           </div>
@@ -97,7 +97,7 @@ export function MarketplaceView({
             <button
               type="button"
               onClick={onNewCustomDeal}
-              className="motion-press min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0f766e] text-white text-sm font-semibold hover:-translate-y-0.5 hover:shadow-md hover:shadow-teal-900/15 hover:opacity-95 whitespace-nowrap"
+              className="motion-press min-h-[44px] px-5 py-2.5 rounded-xl bg-[#94680d] hover:bg-[#7c560b] dark:bg-[#d4a235] dark:hover:bg-[#e2b346] text-white dark:text-stone-950 text-sm font-semibold hover:-translate-y-0.5 hover:shadow-md hover:shadow-amber-900/20 whitespace-nowrap"
             >
               + {tr('طلب تعميد جديد', lang)}
             </button>
@@ -136,7 +136,7 @@ export function MarketplaceView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={tr('ابحث عن خدمة أو مقدم خدمة...', lang)}
-              className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 ps-10 pe-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0f766e] transition-shadow duration-150"
+              className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 ps-10 pe-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#b5810f] transition-shadow duration-150"
             />
           </div>
 
@@ -150,7 +150,7 @@ export function MarketplaceView({
                   onClick={() => setSelectedCat(cat)}
                   className={`motion-press min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#12304a] dark:bg-sky-600 text-white shadow-sm'
+                      ? 'bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 shadow-sm'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:-translate-y-0.5'
                   }`}
                 >
@@ -184,7 +184,7 @@ export function MarketplaceView({
                 setSearch('');
                 setSelectedCat('الكل');
               }}
-              className="motion-press text-xs font-semibold text-[#0f766e] dark:text-teal-400 hover:underline"
+              className="motion-press text-xs font-semibold text-[#8f640d] dark:text-[#e8be5a] hover:underline"
             >
               {lang === 'ar' ? 'إعادة ضبط البحث' : 'Reset filters'}
             </button>
@@ -196,7 +196,7 @@ export function MarketplaceView({
               return (
                 <article
                   key={`${selectedCat}-${ad.id}`}
-                  className={`group motion-enter motion-card ${delayClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-[#0f766e]/40 dark:hover:border-teal-500/40 hover:shadow-lg hover:shadow-slate-900/5 dark:hover:shadow-black/30`}
+                  className={`group motion-enter motion-card ${delayClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-[#b5810f]/45 dark:hover:border-amber-500/45 hover:shadow-lg hover:shadow-amber-950/5 dark:hover:shadow-black/30`}
                 >
                   <div className="space-y-2">
                     {/* Zero-pill quiet metadata line */}
@@ -224,7 +224,7 @@ export function MarketplaceView({
                       <span className="block text-[11px] text-slate-500 dark:text-slate-400">
                         {lang === 'ar' ? 'تبدأ من' : 'Starts at'}
                       </span>
-                      <span className="text-base font-bold text-[#12304a] dark:text-sky-400 tabular-nums">
+                      <span className="text-base font-bold text-[#7c560b] dark:text-[#f0cc6e] tabular-nums">
                         {formatMoney(ad.price, lang)}
                       </span>
                     </div>
@@ -232,7 +232,7 @@ export function MarketplaceView({
                     <button
                       type="button"
                       onClick={() => onStartEscrowForAd(ad)}
-                      className="motion-press min-h-[42px] px-4 py-2 rounded-xl bg-[#12304a] dark:bg-sky-600 text-white text-xs sm:text-sm font-semibold hover:bg-[#0d2438] dark:hover:bg-sky-500 hover:scale-[1.02] whitespace-nowrap"
+                      className="motion-press min-h-[42px] px-4 py-2 rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 text-xs sm:text-sm font-semibold hover:bg-[#634408] dark:hover:bg-[#e2b346] hover:scale-[1.02] whitespace-nowrap"
                     >
                       {tr('طلب تعميد', lang)}
                     </button>
@@ -248,19 +248,19 @@ export function MarketplaceView({
       <section className="motion-enter [animation-delay:160ms] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="group space-y-1.5">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <ShieldCheck className="w-4 h-4 text-[#0f766e] transition-transform duration-200 group-hover:scale-110" />
+            <ShieldCheck className="w-4 h-4 text-[#a3720f] dark:text-[#e8be5a] transition-transform duration-200 group-hover:scale-110" />
             <span>{lang === 'ar' ? '1. حفظ المبلغ بالضمان' : '1. Escrow Deposit'}</span>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             {lang === 'ar'
-              ? 'تودع قيمة التعميد مع العمولة (50 ر.س حتى 1000 ر.س أو 5.5% فوق ذلك) + 15% ضريبة.'
-              : 'Deposit deal amount plus escrow fee (50 SAR <= 1000 or 5.5% above) and 15% VAT.'}
+              ? 'تودع قيمة التعميد مع العمولة (35 ر.س حتى 1000 ر.س أو 4% فوق ذلك) + 15% ضريبة على الرسوم.'
+              : 'Deposit deal amount plus escrow fee (35 SAR <= 1000 or 4% above) and 15% VAT on the fee.'}
           </p>
         </div>
 
         <div className="group space-y-1.5">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <CheckCircle2 className="w-4 h-4 text-[#0f766e] transition-transform duration-200 group-hover:scale-110" />
+            <CheckCircle2 className="w-4 h-4 text-[#a3720f] dark:text-[#e8be5a] transition-transform duration-200 group-hover:scale-110" />
             <span>{lang === 'ar' ? '2. التحرير أو الإرجاع' : '2. Release or Refund'}</span>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">

@@ -106,7 +106,7 @@ export function AddModeratorModal({
             <button
               type="submit"
               disabled={busy}
-              className="min-h-[40px] px-5 rounded-xl bg-[#0f766e] text-white text-xs sm:text-sm font-semibold disabled:opacity-60"
+              className="min-h-[40px] px-5 rounded-xl bg-[#94680d] dark:bg-[#d4a235] text-white dark:text-stone-950 text-xs sm:text-sm font-semibold disabled:opacity-60"
             >
               {tr('إضافة مشرف', lang)}
             </button>

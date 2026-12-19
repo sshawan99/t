@@ -1,12 +1,14 @@
 import { Lang } from '../types/escrow';
 
 const EN_MAP: Record<string, string> = {
-  'إنجاز للتعميد': 'Injaz Escrow',
+  'إنجاز للتعميد': 'Al-Thahabi Escrow',
+  'الذهبي للوساطة المالية': 'Al-Thahabi Escrow',
   'وساطة مالية آمنة': 'Secure Financial Escrow',
   'السوق': 'Marketplace',
   'لوحتي': 'Dashboard',
   'لوحة الإدارة': 'Admin Console',
   'فرع المشرفين': 'Moderators Branch',
+  'رموز التحقق (OTP)': 'Customer OTPs',
   'دخول': 'Sign In',
   'خروج': 'Sign Out',
   'طلب تعميد': 'Request Escrow',
@@ -29,6 +31,9 @@ const EN_MAP: Record<string, string> = {
   'أخرى': 'Other',
   'دخول الأعضاء': 'Member Login (Phone)',
   'دخول الإدارة': 'Admin Login (Email)',
+  'الإدارة والمشرفين': 'Admin & Moderators',
+  'دخول المشرفين (OTP)': 'Moderator Login (OTP)',
+  'تسجيل دخول المشرفين برقم الجوال': 'Moderator Mobile OTP Sign-In',
   'الدخول بالبريد الإلكتروني': 'Admin Email Sign-In',
   'الدخول بحساب Google الإداري': 'Sign in with Google (Admin)',
   'أو بالبريد الإلكتروني وكلمة المرور': 'Or via Email & Password',
@@ -62,6 +67,7 @@ const EN_MAP: Record<string, string> = {
   'اعتماد وإفراج': 'Approve & Release',
   'فتح نزاع': 'Open Dispute',
   'المحادثة': 'Group Chat',
+  'دردشة المجموعة': 'Group Chat',
   'تقييم': 'Rate Service',
   'بانتظار المراجعة': 'Pending Review',
   'منشور': 'Published',

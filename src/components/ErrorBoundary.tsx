@@ -52,7 +52,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReload}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#12304a] dark:bg-sky-600 text-white px-4 py-2.5 text-sm font-semibold hover:opacity-95 transition-opacity"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c560b] dark:bg-[#d4a235] text-white dark:text-stone-950 px-4 py-2.5 text-sm font-semibold hover:opacity-95 transition-opacity"
             >
               <RotateCcw className="w-4 h-4" />
               <span>إعادة تحميل المنصة</span>

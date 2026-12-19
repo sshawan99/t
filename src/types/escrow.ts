@@ -2,7 +2,7 @@ export type Lang = 'ar' | 'en';
 export type ThemeMode = 'light' | 'dark';
 export type AppScreen = 'market' | 'auth' | 'dash' | 'admin' | 'mod';
 export type UserTab = 'deals' | 'ads' | 'profile' | 'support';
-export type AdminTab = 'approvals' | 'deals' | 'ads' | 'mods' | 'users';
+export type AdminTab = 'approvals' | 'deals' | 'ads' | 'mods' | 'users' | 'otp';
 export type DealStatus = 'new' | 'funded' | 'delivered' | 'released' | 'disputed' | 'cancelled';
 export type AdStatus = 'ok' | 'pending' | 'no';
 export type BranchRole = 'admin' | 'moderator' | 'member';
@@ -35,11 +35,20 @@ export interface ServiceAd {
   createdAt?: number;
 }
 
+export interface DealAttachment {
+  name: string;
+  mimeType: string;
+  size: number;
+  dataUrl: string;
+}
+
 export interface DealMessage {
+  id?: string;
   who: string;
   role: 'admin' | 'moderator' | 'req' | 'prov' | 'sys';
   text: string;
   time: number;
+  attachment?: DealAttachment;
 }
 
 export interface DealRating {
@@ -56,6 +65,7 @@ export interface Deal {
   orderNo: string;
   req: string;
   prov: string;
+  providerAddedToGroup?: boolean;
   title: string;
   desc: string;
   amount: number;
@@ -98,12 +108,26 @@ export interface FirebaseAdminSession {
   emailVerified: boolean;
 }
 
+export type OtpRequestStatus = 'pending' | 'used' | 'expired';
+
+export interface OtpRequest {
+  id: string;
+  firestoreId?: string;
+  phone: string;
+  name: string;
+  code: string;
+  status: OtpRequestStatus;
+  createdAt: number;
+  expiresAt: number;
+}
+
 export interface EscrowState {
   me: string | null;
   users: Record<string, UserAccount>;
   ads: ServiceAd[];
   deals: Deal[];
   mods: Moderator[];
+  otpRequests: OtpRequest[];
   nextId: number;
   nextDealNo: number;
   platformFees: number;
@@ -114,5 +138,4 @@ export interface ToastNotice {
   id: number;
   message: string;
   tone: 'info' | 'success' | 'warning' | 'error';
-  otpCode?: string;
 }

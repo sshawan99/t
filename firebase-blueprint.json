@@ -170,6 +170,21 @@
         "approved": {
           "type": "boolean"
         },
+        "requesterPhone": {
+          "type": "string",
+          "pattern": "^05\\d{8}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "providerPhone": {
+          "type": "string",
+          "pattern": "^05\\d{8}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "providerAddedToGroup": {
+          "type": "boolean"
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -191,6 +206,48 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "DealMessage": {
+      "title": "DealMessage",
+      "description": "Group chat message inside an escrow deal subcollection (Admin, Moderators, Requester, and Provider).",
+      "type": "object",
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "moderator", "req", "prov", "sys"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "attachmentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "attachmentMime": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf", "text/plain"]
+        },
+        "attachmentSize": {
+          "type": "number"
+        },
+        "attachmentData": {
+          "type": "string",
+          "maxLength": 380000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["who", "role", "text", "createdAt"]
     },
     "ServiceRating": {
       "title": "ServiceRating",
@@ -227,6 +284,110 @@
         }
       },
       "required": ["ownerUid", "orderNo", "targetName", "score", "comment", "createdAt"]
+    },
+    "OtpRequest": {
+      "title": "OtpRequest",
+      "description": "Customer login OTP request created automatically when a customer requests sign-in; readable and manageable strictly by Admin.",
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "pattern": "^05\\d{8}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^\\d{4}$",
+          "minLength": 4,
+          "maxLength": 4
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "used", "expired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAtMs": {
+          "type": "number",
+          "description": "Expiration timestamp in epoch milliseconds."
+        }
+      },
+      "required": ["phone", "name", "code", "status", "createdAt", "expiresAtMs"]
+    },
+    "ModeratorFeed": {
+      "title": "ModeratorFeed",
+      "description": "Compact real-time deals snapshot written strictly by Admin and read only by possession of a 192-bit random non-listable capability key.",
+      "type": "object",
+      "properties": {
+        "dealsJson": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Serialized compact array of deal summaries for Moderators."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dealsJson", "updatedBy", "updatedAt"]
+    },
+    "MemberFeedKey": {
+      "title": "MemberFeedKey",
+      "description": "Admin-only mapping from a member Saudi mobile number to their 192-bit random capability feed key.",
+      "type": "object",
+      "properties": {
+        "feedKey": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{48,64}$",
+          "minLength": 48,
+          "maxLength": 64
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["feedKey", "updatedBy", "updatedAt"]
+    },
+    "MemberFeed": {
+      "title": "MemberFeed",
+      "description": "Non-listable capability-keyed inbox containing strictly the deals belonging to one requester or added service provider.",
+      "type": "object",
+      "properties": {
+        "dealsJson": {
+          "type": "string",
+          "maxLength": 150000,
+          "description": "Serialized compact array of deal summaries belonging strictly to this member."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dealsJson", "updatedBy", "updatedAt"]
     }
   },
   "firestore": {
@@ -244,11 +405,31 @@
     },
     "/deals/{dealId}": {
       "schema": { "$ref": "#/entities/EscrowDeal" },
-      "description": "Escrow deal requests (create-only for members; status/disputes managed by Admin)."
+      "description": "Escrow deal requests (blind write-only create for customer OTP requests or verified users; read/update managed by Admin and deal owner)."
+    },
+    "/deals/{dealId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DealMessage" },
+      "description": "Group chat messages and compact validated attachments per deal."
     },
     "/ratings/{ratingId}": {
       "schema": { "$ref": "#/entities/ServiceRating" },
       "description": "Immutable user service ratings."
+    },
+    "/otp_requests/{reqId}": {
+      "schema": { "$ref": "#/entities/OtpRequest" },
+      "description": "Customer and moderator login OTP requests (blind write-only create; read/list/update/delete strictly Admin-only)."
+    },
+    "/mod_feeds/{feedKey}": {
+      "schema": { "$ref": "#/entities/ModeratorFeed" },
+      "description": "Non-listable capability-keyed deals snapshot written strictly by Admin for cross-device Moderator visibility."
+    },
+    "/member_feed_keys/{phone}": {
+      "schema": { "$ref": "#/entities/MemberFeedKey" },
+      "description": "Admin-only phone-to-capability-key map so Admin can send personal invite/sync links to requesters and added providers."
+    },
+    "/member_feeds/{feedKey}": {
+      "schema": { "$ref": "#/entities/MemberFeed" },
+      "description": "Non-listable capability-keyed inbox written strictly by Admin so added service providers and requesters receive their deals live across devices."
     }
   }
 }

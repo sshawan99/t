@@ -43,7 +43,7 @@ export function MobileNav({
           onClick={() => setScreen('market')}
           className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium whitespace-nowrap ${
             screen === 'market'
-              ? 'text-[#0f766e] dark:text-teal-400'
+              ? 'text-[#8f640d] dark:text-[#e8be5a]'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
@@ -54,7 +54,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={onNewDeal}
-          className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[#12304a] dark:text-sky-400 whitespace-nowrap"
+          className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-[#7c560b] dark:text-[#f0cc6e] whitespace-nowrap"
         >
           <PlusCircle className="w-5 h-5" />
           <span>{tr('طلب تعميد', lang)}</span>
@@ -67,7 +67,7 @@ export function MobileNav({
               onClick={() => setScreen(accountScreen)}
               className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium whitespace-nowrap ${
                 screen === accountScreen
-                  ? 'text-[#0f766e] dark:text-teal-400'
+                  ? 'text-[#8f640d] dark:text-[#e8be5a]'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -90,7 +90,7 @@ export function MobileNav({
               onClick={() => setScreen('auth')}
               className={`min-h-[44px] col-span-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium whitespace-nowrap ${
                 screen === 'auth'
-                  ? 'text-[#0f766e] dark:text-teal-400'
+                  ? 'text-[#8f640d] dark:text-[#e8be5a]'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >

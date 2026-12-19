@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthView } from './components/AuthView';
@@ -59,6 +59,26 @@ export default function App() {
     ? store.state.mods.find((m) => m.phone === store.currentUser?.phone)
     : undefined;
 
+  useEffect(() => {
+    store.setActiveChatFirestoreId(chatDeal?.firestoreId || null);
+  }, [chatDeal?.firestoreId, store.setActiveChatFirestoreId]);
+
+  const chatCanSend = Boolean(
+    chatDeal &&
+      store.currentUser &&
+      (store.userIsAdmin ||
+        store.activeModeratorHasPermissions ||
+        store.currentUser.phone === chatDeal.req ||
+        (store.currentUser.phone === chatDeal.prov && Boolean(chatDeal.providerAddedToGroup))),
+  );
+  const chatCanAddProvider = Boolean(
+    chatDeal &&
+      store.currentUser &&
+      (store.userIsAdmin ||
+        store.activeModeratorHasPermissions ||
+        store.currentUser.phone === chatDeal.req),
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] pb-16 md:pb-0">
       <Header
@@ -88,15 +108,6 @@ export default function App() {
           >
             <div className="flex items-center gap-2 flex-wrap">
               <span>{store.toast.message}</span>
-              {store.toast.otpCode && (
-                <span
-                  data-testid="demo-otp-code"
-                  dir="ltr"
-                  className="font-mono font-bold text-base tracking-widest px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#12304a] dark:text-sky-400"
-                >
-                  {store.toast.otpCode}
-                </span>
-              )}
             </div>
             <button
               type="button"
@@ -131,7 +142,10 @@ export default function App() {
             adminError={store.adminError}
             onClearAdminError={() => store.setAdminError(null)}
             onNotify={store.notify}
-            onPhoneLogin={store.loginWithPhone}
+            onRequestOtp={store.requestMemberOtp}
+            onVerifyOtp={store.verifyMemberOtp}
+            onRequestModeratorOtp={store.requestModeratorOtp}
+            onVerifyModeratorOtp={store.verifyModeratorOtp}
             onAdminGoogleLogin={store.loginAdminGoogle}
             onAdminEmailLogin={store.loginAdminEmail}
             onBrowseGuest={() => store.setScreen('market')}
@@ -160,6 +174,7 @@ export default function App() {
             onSubmitAd={store.submitAd}
             onSaveVerification={store.saveVerification}
             onMarkNotificationsRead={store.markNotificationsRead}
+            hasCloudSync={Boolean(store.memberFeedKey)}
           />
         )}
 
@@ -170,6 +185,10 @@ export default function App() {
             deals={store.state.deals}
             ads={store.state.ads}
             lang={store.lang}
+            onApproveDeal={store.adminApproveDeal}
+            onModerateAd={store.adminModerateAd}
+            onOpenChatDeal={(d) => setChatDealId(d.id)}
+            hasCloudSync={Boolean(store.modFeedKey)}
           />
         )}
 
@@ -178,6 +197,7 @@ export default function App() {
             deals={store.state.deals}
             ads={store.state.ads}
             mods={store.state.mods}
+            otpRequests={store.state.otpRequests}
             users={store.state.users}
             platformFees={store.state.platformFees}
             firebaseAdmin={store.state.firebaseAdmin}
@@ -189,8 +209,17 @@ export default function App() {
             onRefundDeal={store.adminRefundDeal}
             onModerateAd={store.adminModerateAd}
             onOpenAddMod={() => setAddModOpen(true)}
+            onToggleModeratorPermissions={store.adminToggleModeratorPermissions}
             onRemoveModerator={store.adminRemoveModerator}
+            onDeleteOtp={store.adminDeleteOtpRequest}
+            onClearUsedOtps={store.adminClearUsedOtpRequests}
             onOpenChatDeal={(d) => setChatDealId(d.id)}
+            modSyncUrl={store.modSyncUrl}
+            getMemberSyncUrl={store.getMemberSyncUrl}
+            onEnsureMemberSyncUrl={store.ensureMemberSyncUrl}
+            dealsSyncError={store.dealsSyncError}
+            onRefreshDeals={store.refreshAdminDeals}
+            onConnectGoogleAdmin={store.loginAdminGoogle}
           />
         )}
         </div>
@@ -258,8 +287,20 @@ export default function App() {
         <ChatDealModal
           deal={chatDeal}
           lang={store.lang}
+          currentUserPhone={store.currentUser?.phone || null}
+          moderatorsCount={store.state.mods.length}
+          canSend={chatCanSend}
+          canAddProvider={chatCanAddProvider}
           onClose={() => setChatDealId(null)}
           onSendMessage={store.sendDealMessage}
+          onAddProvider={store.addProviderToDealGroup}
+          onSetProviderStatus={store.setProviderGroupStatus}
+          providerSyncUrl={
+            chatDeal.prov && store.userIsAdmin ? store.getMemberSyncUrl(chatDeal.prov) : undefined
+          }
+          onEnsureProviderSyncUrl={
+            store.state.firebaseAdmin ? store.ensureMemberSyncUrl : undefined
+          }
         />
       )}
 

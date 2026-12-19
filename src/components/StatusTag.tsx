@@ -17,12 +17,12 @@ export function DealStatusTag({ status, approved, lang }: DealStatusTagProps) {
   if (status === 'new' && approved) {
     label = tr('معتمد — بانتظار الإيداع', lang);
     style =
-      'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800';
+      'bg-yellow-50 text-yellow-900 border-yellow-200 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-800';
     Icon = Clock;
   } else if (status === 'funded') {
     label = tr('محجوز بالضمان', lang);
     style =
-      'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800';
+      'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700';
     Icon = ShieldCheck;
   } else if (status === 'delivered') {
     label = tr('تم التسليم', lang);

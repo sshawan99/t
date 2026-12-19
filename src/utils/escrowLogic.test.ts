@@ -18,34 +18,34 @@ import {
 } from './escrowLogic';
 import { Deal, Moderator, UserAccount } from '../types/escrow';
 
-test('feeOf calculates 50 SAR base for <= 1000 SAR plus 15% VAT', () => {
+test('feeOf calculates 35 SAR base for <= 1000 SAR plus 15% VAT', () => {
   const res = feeOf(1000);
-  assert.deepEqual(res, { f: 50, v: 7.5, t: 57.5 });
+  assert.deepEqual(res, { f: 35, v: 5.25, t: 40.25 });
 });
 
-test('feeOf calculates 5.5% fee for > 1000 SAR plus 15% VAT', () => {
+test('feeOf calculates 4% fee for > 1000 SAR plus 15% VAT', () => {
   const res = feeOf(2000);
-  assert.deepEqual(res, { f: 110, v: 16.5, t: 126.5 });
+  assert.deepEqual(res, { f: 80, v: 12, t: 92 });
 });
 
 test('calcReleaseAmounts pays full amount to provider and retains fee+VAT for platform', () => {
   assert.deepEqual(calcReleaseAmounts(1000), {
     providerReceives: 1000,
-    platformFeeTotal: 57.5,
-    requesterPaid: 1057.5,
+    platformFeeTotal: 40.25,
+    requesterPaid: 1040.25,
   });
 });
 
 test('calcRefundAmounts refunds paid amount minus fee+VAT to requester and retains fee+VAT for platform', () => {
   assert.deepEqual(calcRefundAmounts(1000), {
     requesterRefund: 1000,
-    platformFeeTotal: 57.5,
-    requesterPaid: 1057.5,
+    platformFeeTotal: 40.25,
+    requesterPaid: 1040.25,
   });
   assert.deepEqual(calcRefundAmounts(2000), {
     requesterRefund: 2000,
-    platformFeeTotal: 126.5,
-    requesterPaid: 2126.5,
+    platformFeeTotal: 92,
+    requesterPaid: 2092,
   });
 });
 

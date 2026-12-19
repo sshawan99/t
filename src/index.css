@@ -2,25 +2,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f6f8fa;
+  --bg: #faf7f0;
   --surface: #ffffff;
-  --surface-muted: #eef2f6;
-  --ink: #0f172a;
-  --ink-muted: #5b6b7d;
-  --brand: #12304a;
-  --accent: #0f766e;
-  --border: #dfe5ec;
+  --surface-muted: #f2ebdc;
+  --ink: #1c1917;
+  --ink-muted: #6b6152;
+  --brand: #7c560b;
+  --accent: #b5810f;
+  --border: #e7decb;
 }
 
 .dark {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-muted: #1e293b;
-  --ink: #f1f5f9;
-  --ink-muted: #94a3b8;
-  --brand: #38bdf8;
-  --accent: #2dd4bf;
-  --border: #1e293b;
+  --bg: #0f0d08;
+  --surface: #18140d;
+  --surface-muted: #241f14;
+  --ink: #faf5e8;
+  --ink-muted: #b8aa90;
+  --brand: #e8be5a;
+  --accent: #d4a235;
+  --border: #302819;
 }
 
 html {
